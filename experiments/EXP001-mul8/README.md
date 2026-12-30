@@ -2,7 +2,9 @@
 
 **2026-12-27，首次完整流程已通过。** 目标是搭建可重现的开源物理设计底座，暂不在时序、面积或功耗上寻优。实验完全使用公开 ASAP7 预测工艺和独立生成的 8×8 无符号乘法器 RTL。
 
-![真实 GDS 版图（KLayout 渲染）](results/mul8-layout.png)
+<a href="results/mul8-layout.png"><img src="results/mul8-layout.png" alt="真实 GDS 版图（KLayout 渲染）" width="520"></a>
+
+[查看原尺寸版图](results/mul8-layout.png)
 
 *图片由实际 OpenROAD routed DEF 与标准库 GDS 合并，KLayout 渲染。不是生成式示意图。die 12×12 µm，布局余量有意放宽，外围/上方大量空白与电源网格符合本次宽松约束。*
 

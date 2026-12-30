@@ -17,23 +17,18 @@ Ramesh 原始 Fig.2 采用 8T 并行 XOR/XNOR、4T Sum、4T Carry，避免串行
 
 **实际版图：KLayout 原始截图**
 
-修复前（10项DRC）：
+| 修复前 · DRC 10 | 修复后 · 内部 DRC 0 | 带 tap · 开源 DRC 0 |
+| :---: | :---: | :---: |
+| <a href="figures/Ramesh-before-native.png"><img src="figures/Ramesh-before-native.png" alt="修复前 · DRC 10" width="240"></a> | <a href="figures/Ramesh-after-native.png"><img src="figures/Ramesh-after-native.png" alt="修复后 · 内部 DRC 0" width="240"></a> | <a href="figures/Ramesh-tap-fixture-native.png"><img src="figures/Ramesh-tap-fixture-native.png" alt="带 tap · 开源 DRC 0" width="240"></a> |
+| [原图](figures/Ramesh-before-native.png) | [原图](figures/Ramesh-after-native.png) | [原图](figures/Ramesh-tap-fixture-native.png) |
 
-![修复前 Ramesh 16T KLayout 原始截图](figures/Ramesh-before-native.png)
+独立修复后 Cell 尚余两项 tap 检查；与实体 tap 拼接后开源 DRC 为 0。
 
-修复后（内部几何0项，独立Cell剩2项tap检查）：
+**版图示意：真实 GDS 的论文式细金属显示（不改变几何）**
 
-![修复后 Ramesh 16T KLayout 原始截图](figures/Ramesh-after-native.png)
+<a href="Ramesh16T_DRC0_layout.png"><img src="Ramesh16T_DRC0_layout.png" alt="版图示意（同一GDS）" width="430"></a>
 
-与实体tap拼接（开源DRC 0）：
-
-![Ramesh 16T 加tap拼接 KLayout 原始截图](figures/Ramesh-tap-fixture-native.png)
-
-**版图示意图：相同修复后 GDS，论文式配色，金属走线细线化**
-
-![修复后16T版图示意图，非工具截图](Ramesh16T_DRC0_layout.png)
-
-[SVG](Ramesh16T_DRC0_layout.svg)
+[原尺寸 PNG](Ramesh16T_DRC0_layout.png) · [SVG](Ramesh16T_DRC0_layout.svg)
 
 ![同实际驱动与同负载的 RC 实测对比](figures/RC-comparison.png)
 

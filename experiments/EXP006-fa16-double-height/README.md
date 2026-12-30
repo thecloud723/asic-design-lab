@@ -10,8 +10,9 @@
 
 A维持面积，线电容减少6.47%，仍有DRC，不是全RC/功耗比较。后续固定面积清零内部几何DRC见[EXP008](../EXP008-fa-drc/README.md)。
 
-![实际单/双行对比](figures/single-double-row-comparison.png)
-
-![实际晶体管标注](figures/10site-native-annotated.png)
+| 单/双行实际版图对比 | 实际晶体管标注 |
+| :---: | :---: |
+| <a href="figures/single-double-row-comparison.png"><img src="figures/single-double-row-comparison.png" alt="单/双行实际版图对比" width="345"></a> | <a href="figures/10site-native-annotated.png"><img src="figures/10site-native-annotated.png" alt="实际晶体管标注" width="345"></a> |
+| [原图](figures/single-double-row-comparison.png) | [原图](figures/10site-native-annotated.png) |
 
 [复现归档](exp006-artifacts.tar.gz) 包含真实GDS、CDL、PEX、源码、日志、候选布局。可编辑[源码](src/)；解包至独立目录，在其中运行 `bash bootstrap_validator.sh` 下载固定版本公开deck，`PYTHONPATH=$PWD/py python reproduce.py` 再生成候选，`bash check.sh <候选目录>` 和 `bash pex_cap.sh <候选目录>` 做检验。新环境尚未完整二次验证；已保存最佳候选的真实结果。[归档校验](../../ARTIFACTS.sha256)

@@ -4,11 +4,10 @@
 
 **真实版图（修复后）**
 
-![KLayout原始截图](figures/Old16T-after-native.png)
-
-![基于相同GDS的细金属版图示意](figures/Old16T-after-layout.png)
-
-![带实体tap的实际GDS](figures/Old16T-tap-fixture-native.png)
+| 修复后真实 GDS | 同一 GDS 细金属示意 | 带实体 tap 的真实版图 |
+| :---: | :---: | :---: |
+| <a href="figures/Old16T-after-native.png"><img src="figures/Old16T-after-native.png" alt="修复后真实 GDS" width="240"></a> | <a href="figures/Old16T-after-layout.png"><img src="figures/Old16T-after-layout.png" alt="同一 GDS 细金属示意" width="240"></a> | <a href="figures/Old16T-tap-fixture-native.png"><img src="figures/Old16T-tap-fixture-native.png" alt="带实体 tap 的真实版图" width="240"></a> |
+| [原图](figures/Old16T-after-native.png) | [原图](figures/Old16T-after-layout.png) | [原图](figures/Old16T-tap-fixture-native.png) |
 
 | 指标 | 原始 A | 修复 |
 |---|---:|---:|
