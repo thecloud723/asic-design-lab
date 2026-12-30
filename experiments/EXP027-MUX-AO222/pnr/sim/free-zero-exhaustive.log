@@ -1,0 +1,3 @@
+VCD info: dumpfile exhaustive.vcd opened for output.
+PASS checked=2048 errors=0, power_only=0
+src/tb_postroute.sv:61: $finish called at 1024950000 (1fs)

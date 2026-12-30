@@ -1,0 +1,86 @@
+OpenROAD 26Q4-4893-gc5dfe53e3a 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: $LAB_ROOT/env/platforms/asap7/lef/asap7_tech_1x_201209.lef, created 30 layers, 9 vias
+[WARNING ODB-1220] LEF file: $LAB_ROOT/env/platforms/asap7/lef/asap7_tech_1x_201209.lef, rounded 36 conversions that are not on the 1000 DBU/micron grid (first: 0.01825 um -> 18 DBU near line 126). 4000 DBU/micron would represent them exactly.
+[INFO ODB-0227] LEF file: $LAB_ROOT/env/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef, created 212 library cells
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+[WARNING STA-1212] $LAB_ROOT/env/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+Startpoint: _252_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _196_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _252_/CLK (DFFHQNx1_ASAP7_75t_R)
+ 145.8676  145.8676 ^ _252_/QN (DFFHQNx1_ASAP7_75t_R)
+  39.5835  185.4512 v _193_/Y (AOI21xp33_ASAP7_75t_R)
+  67.7056  253.1568 ^ _194_/Y (NOR2xp33_ASAP7_75t_R)
+  41.0144  294.1712 ^ g_ao[0].u_ao/Y (AO222x2_ASAP7_75t_R)
+   0.0000  294.1712 ^ _196_/D (DFFHQNx1_ASAP7_75t_R)
+           294.1712   data arrival time
+
+ 500.0000  500.0000   clock clk (rise edge)
+   0.0000  500.0000   clock network delay (ideal)
+   0.0000  500.0000   clock reconvergence pessimism
+           500.0000 ^ _196_/CLK (DFFHQNx1_ASAP7_75t_R)
+ -20.4373  479.5627   library setup time
+           479.5627   data required time
+-------------------------------------------------------------
+           479.5627   data required time
+          -294.1712   data arrival time
+-------------------------------------------------------------
+           185.3915   slack (MET)
+
+
+Startpoint: _252_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _196_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _252_/CLK (DFFHQNx1_ASAP7_75t_R)
+ 145.8676  145.8676 ^ _252_/QN (DFFHQNx1_ASAP7_75t_R)
+  39.5835  185.4512 v _193_/Y (AOI21xp33_ASAP7_75t_R)
+  67.7056  253.1568 ^ _194_/Y (NOR2xp33_ASAP7_75t_R)
+  41.0144  294.1712 ^ g_ao[0].u_ao/Y (AO222x2_ASAP7_75t_R)
+   0.0000  294.1712 ^ _196_/D (DFFHQNx1_ASAP7_75t_R)
+           294.1712   data arrival time
+
+ 500.0000  500.0000   clock clk (rise edge)
+   0.0000  500.0000   clock network delay (ideal)
+   0.0000  500.0000   clock reconvergence pessimism
+           500.0000 ^ _196_/CLK (DFFHQNx1_ASAP7_75t_R)
+ -20.4373  479.5627   library setup time
+           479.5627   data required time
+-------------------------------------------------------------
+           479.5627   data required time
+          -294.1712   data arrival time
+-------------------------------------------------------------
+           185.3915   slack (MET)
+
+
+worst slack max 185.39
+tns max 0.00

@@ -1,0 +1,35 @@
+[*] GTKWave Analyzer save file
+[size] 2370 790
+[pos] 0 0
+[timestart] 0
+*-13.0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@200
+-COMMON EXCITATION
+@28
+tb_compare.clk
+@28
+tb_compare.sel
+@22
+tb_compare.x[1:0]
+@22
+tb_compare.c[7:0]
+@200
+-MUX4 ORIGINAL
+@22
+tb_compare.dut.u_original.mux_out[7:0]
+@28
+tb_compare.dut.u_original._135_.Y
+@28
+tb_compare.dut.u_original._155_.D
+@22
+tb_compare.y_original[7:0]
+@200
+-AO222 FREE MAPPING
+@22
+tb_compare.dut.u_optimized.ao_out[7:0]
+@28
+tb_compare.dut.u_optimized._206_.Y
+@28
+tb_compare.dut.u_optimized._235_.D
+@22
+tb_compare.y_optimized[7:0]

@@ -1,0 +1,9 @@
+variant,mode,top,output_register_bit_toggles,pre_register_bus_bit_toggles,comb_cell_output_toggles,comb_cells_counted
+free,zero,mux4_original,45362,45366,245444,54
+free,zero,ao222_optimized,45362,45366,233636,94
+free,sdf,mux4_original,45362,45492,245745,54
+free,sdf,ao222_optimized,45362,63408,266890,94
+explicit,zero,mux4_original,45362,45366,245444,54
+explicit,zero,ao222_explicit,45362,45366,130572,94
+explicit,sdf,mux4_original,45362,45492,245745,54
+explicit,sdf,ao222_explicit,45362,57392,143171,94

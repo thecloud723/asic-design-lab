@@ -1,0 +1,15 @@
+{
+  "instances": 129,
+  "cell_sdf": 129,
+  "no_cell_delay_instances": [],
+  "iopath": 669,
+  "conditional_iopath": 432,
+  "unconditional_iopath": 237,
+  "interconnect": 304,
+  "timing_constraints_sta_only": 354,
+  "output_interconnect": 8,
+  "sdf_timescale": "1ps",
+  "simulation_precision": "1fs",
+  "delay_column": "typ",
+  "fallback": "ifnone when conditional arcs exist"
+}

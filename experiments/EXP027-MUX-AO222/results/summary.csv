@@ -1,0 +1,4 @@
+top,total_cells,ff_cells,comb_cells,area_um2,comb_area_um2,WNS_ps,TNS_ps,total_uW,comb_uW,seq_uW,comb_internal_uW,comb_switch_uW,annotated_pins
+mux4_original,113,59,54,21.84084,4.63644,264.91,0.0,160.9403,19.48436,141.4559,6.877401,12.60215,453
+ao222_optimized,153,59,94,23.34258,6.13818,198.28,0.0,159.0653,17.60548,141.4598,4.791101,12.80955,561
+ao222_explicit,153,59,94,23.9841,6.7797,185.39,0.0,156.2116,14.46245,141.7492,5.554461,8.900211,548

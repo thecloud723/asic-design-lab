@@ -1,0 +1,38 @@
+{
+  "free": {
+    "cycle": 12,
+    "bus": "tb_compare.dut.u_optimized.ao_out",
+    "pulse_bit": 4,
+    "events_fs": [
+      [
+        6488360,
+        4,
+        0
+      ],
+      [
+        6506185,
+        4,
+        1
+      ]
+    ],
+    "pulse_width_ps": 17.825
+  },
+  "explicit": {
+    "cycle": 12,
+    "bus": "tb_compare.dut.u_optimized.ao_out",
+    "pulse_bit": 4,
+    "events_fs": [
+      [
+        6469718,
+        4,
+        0
+      ],
+      [
+        6530598,
+        4,
+        1
+      ]
+    ],
+    "pulse_width_ps": 60.88
+  }
+}

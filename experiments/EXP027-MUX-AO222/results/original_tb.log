@@ -1,0 +1,3 @@
+VCD info: dumpfile mux_compare.vcd opened for output.
+PASS: original and optimized outputs matched for all tests.
+src/tbtop.v:90: $finish called at 1236000 (1ps)
