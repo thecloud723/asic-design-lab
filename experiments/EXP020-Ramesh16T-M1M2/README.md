@@ -65,7 +65,7 @@ KLayout CLI 0.30.14、ngspice44.2、公开ASAP7 RVT BSIM-CMG。TT0.7V/25℃，�
 | 9-site FA + Tap Cell |0/64| .963383 | .056103 |57.143|56.242|3 |
 | 10-site FA（内部几何 DRC=0） |0/64| .962173 | .056060 |57.128|56.311|3 |
 
-![真实RC比较](figures/rc-compare.png)
+[EXP020 原始 RC 比较图](figures/rc-compare.png)，V1/V2/V3 显式标注的最新对比见第4A节。
 
 9-site比10-site能量仅高0.11%左右、面积再省10%，选择9-site；不能只看Cell VDD，因为传输门输入驱动能量占主要部分。3个不变输出毛刺与V2相同。负载/PVT：
 
@@ -79,9 +79,9 @@ KLayout CLI 0.30.14、ngspice44.2、公开ASAP7 RVT BSIM-CMG。TT0.7V/25℃，�
 
 严格90%/10%稳定摆幅判定全部通过，不只是50%逻辑阈值。大负载驱动和较慢输出沿仍是性能限制；进一步在压缩树真实互连及同目标时序下比较。
 
-![负载扫描](figures/load-sweep.png)
+[V3（9-site）原始负载扫描](figures/load-sweep.png)，新版含 V1/V2/V3 与原库的图例对照见第4A节。
 
-![真实提取RC波形节选](figures/waveform.png)
+![Ramesh V3（9-site，仅M1/M2）真实提取RC波形节选](figures/waveform.png)
 
 [完整测量汇总CSV](data/measurements.csv) · [源码/原始报告/全测量JSON及波形节选CSV复现包](EXP020-artifacts.tar.gz)；完整DAT可按同一56-transition SPICE脚本重跑。真实GDS、DRC/LVS报告、PEX均已保留，未发布第三方模型和工具本体。
 
@@ -132,17 +132,23 @@ V3 相对原库基线，使用已测数值计算的差异（正值表示增加�
 
 原库6T使用官方 xAct3D RC，而 Ramesh 使用 KLayout RC。虽都是2Fin，但提取器、单/双行高及部分极性不同，仅供参考。不可直接宣称同Fin严格 PPA 收益。
 
-### D. 曲线与原始数据
+### D. 版本标注明确的对比图（由已有实测 CSV 重新绘制）
 
-| 历史 V2 与原库单24T/24T+2INV（1fF） | 历史 V2 与原库负载扫描 |
-| :---: | :---: |
-| <a href="../EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png"><img src="../EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png" width="345" alt="V2与原库1fF对比"></a> | <a href="../EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png"><img src="../EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png" width="345" alt="V2与原库负载扫描"></a> |
+**图1｜TT 1fF：原库 FA24 / FA24+2INV 与 Ramesh V1 / V2 / V3**。图内直接标注版本、Fin、尺寸及输出极性，新16T **V3** 为绿色。
 
-| 同2Fin的历史6T原库交叉参考 | V3 最新负载扫描 |
-| :---: | :---: |
-| <a href="../EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png"><img src="../EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png" width="345" alt="同2Fin历史对照"></a> | <a href="../EXP020-Ramesh16T-M1M2/figures/load-sweep.png"><img src="../EXP020-Ramesh16T-M1M2/figures/load-sweep.png" width="345" alt="V3真实RC负载扫描"></a> |
+![Ramesh V1 V2 V3 与原库 FA24 的标注版量化对比](figures/ramesh-version-fa24-tt1fF.svg)
 
-历史图为 V2 的实测数据，V3 数值见上表及最新扫描图，不把旧曲线标成V3。原始证据：[EXP009完整报告](../EXP009-Ramesh16T-DRC0/README.md) · [原库对比28组CSV](../EXP009-Ramesh16T-DRC0/figures/fa24_comparison.csv) · [EXP020测量CSV](../EXP020-Ramesh16T-M1M2/data/measurements.csv)。本节从两次已完成的实验结果汇总，未开展新的库 FA 仿真。
+**图2｜0.5 / 1 / 2fF 负载扫描：Ramesh V2 为橙色虚线，V3 为绿色实线，V1 仅有1fF实测点。** 原库两条曲线分别注明单24T及24T+2INV。
+
+![Ramesh V1 V2 V3 及原库 FA24 实际输入驱动负载扫描](figures/ramesh-version-load-sweep.svg)
+
+**图3｜同2Fin原库6T与Ramesh V2、V3交叉参考**。图内标明 xAct3D 与 KLayout 提取器的差异。
+
+![2Fin 原库6T与Ramesh V2 V3 交叉参考](figures/ramesh-version-6T-2Fin-reference.svg)
+
+原图保留：[历史 V2 1fF 对比](../EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png) · [历史 V2 负载曲线](../EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png) · [历史 V2 同2Fin交叉参考](../EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png) · [V3 原始负载扫描](figures/load-sweep.png)。
+
+原始证据：[EXP009完整报告](../EXP009-Ramesh16T-DRC0/README.md) · [原库对比28组CSV](../EXP009-Ramesh16T-DRC0/figures/fa24_comparison.csv) · [EXP020测量CSV](data/measurements.csv)。版本图只使用原实测数据，未新增仿真。
 
 **算链关联：** [EXP016 2/8FA单元RC级联](../EXP016-fa-cascade/README.md) 和 [EXP018 2/8FA完整顶层物理RC](../EXP018-fa-tree-physical/README.md) 已用 Ramesh V2 与原库24T交替极性进行等功能对比；完整8FA V2能量−39.04%、延时+18.28%。V3 的完整算链实验尚未完成。
 

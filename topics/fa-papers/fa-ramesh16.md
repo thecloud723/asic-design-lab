@@ -27,6 +27,14 @@ V1/V2是10-site双6T初版及固定面积DRC修复，V3严格仅用M1/M2并重�
 
 V编号在本论文/路线内独立，EXP是永久证据包编号。多个V可共用一个EXP；版本和实验数不能相加。失败/未验收与待做明确区分。
 
+### 三个版本的真实版图（KLayout原始截图）
+
+| V1：初始双6T，10 sites | V2：固定底层DRC修复，10 sites | V3：仅M1/M2，9 sites |
+| :---: | :---: | :---: |
+| <a href="../../experiments/EXP009-Ramesh16T-DRC0/figures/Ramesh-before-native.png"><img src="../../experiments/EXP009-Ramesh16T-DRC0/figures/Ramesh-before-native.png" width="240" alt="Ramesh V1 实际版图"></a> | <a href="../../experiments/EXP009-Ramesh16T-DRC0/figures/Ramesh-after-native.png"><img src="../../experiments/EXP009-Ramesh16T-DRC0/figures/Ramesh-after-native.png" width="240" alt="Ramesh V2 实际版图"></a> | <a href="../../experiments/EXP020-Ramesh16T-M1M2/figures/layout-native.png"><img src="../../experiments/EXP020-Ramesh16T-M1M2/figures/layout-native.png" width="240" alt="Ramesh V3 实际版图"></a> |
+
+V1/V2 使用高层金属的历史实现不满足 V3 的低层金属约束；V3 在右侧放置 Tap Cell 后公开规则 DRC=0。[V3 组合版图](../../experiments/EXP020-Ramesh16T-M1M2/figures/tap-native.png)。
+
 ## 4. 与 ASAP7 原库 FA 的 PPA 对比（含最新 V3）
 
 **基线定义：** 原库 24T 是真实单颗标准单元，输出为反相 SN/CON；24T+2INV 是原库 FA 加两颗独立反相器的正相 S/CO 组合，不是单独设计的紧凑28T Cell。Ramesh16T 是单颗正相 S/CO Cell。必须同时保留单24T与24T+2INV两个对照，不能只用三个单元组合衬托16T。
@@ -74,17 +82,23 @@ V3 相对原库基线，使用已测数值计算的差异（正值表示增加�
 
 原库6T使用官方 xAct3D RC，而 Ramesh 使用 KLayout RC。虽都是2Fin，但提取器、单/双行高及部分极性不同，仅供参考。不可直接宣称同Fin严格 PPA 收益。
 
-### D. 曲线与原始数据
+### D. 版本标注明确的对比图（由已有实测 CSV 重新绘制）
 
-| 历史 V2 与原库单24T/24T+2INV（1fF） | 历史 V2 与原库负载扫描 |
-| :---: | :---: |
-| <a href="../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png"><img src="../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png" width="345" alt="V2与原库1fF对比"></a> | <a href="../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png"><img src="../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png" width="345" alt="V2与原库负载扫描"></a> |
+**图1｜TT 1fF：原库 FA24 / FA24+2INV 与 Ramesh V1 / V2 / V3**。图内直接标注版本、Fin、尺寸及输出极性，新16T **V3** 为绿色。
 
-| 同2Fin的历史6T原库交叉参考 | V3 最新负载扫描 |
-| :---: | :---: |
-| <a href="../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png"><img src="../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png" width="345" alt="同2Fin历史对照"></a> | <a href="../../experiments/EXP020-Ramesh16T-M1M2/figures/load-sweep.png"><img src="../../experiments/EXP020-Ramesh16T-M1M2/figures/load-sweep.png" width="345" alt="V3真实RC负载扫描"></a> |
+![Ramesh V1 V2 V3 与原库 FA24 的标注版量化对比](../../experiments/EXP020-Ramesh16T-M1M2/figures/ramesh-version-fa24-tt1fF.svg)
 
-历史图为 V2 的实测数据，V3 数值见上表及最新扫描图，不把旧曲线标成V3。原始证据：[EXP009完整报告](../../experiments/EXP009-Ramesh16T-DRC0/README.md) · [原库对比28组CSV](../../experiments/EXP009-Ramesh16T-DRC0/figures/fa24_comparison.csv) · [EXP020测量CSV](../../experiments/EXP020-Ramesh16T-M1M2/data/measurements.csv)。本节从两次已完成的实验结果汇总，未开展新的库 FA 仿真。
+**图2｜0.5 / 1 / 2fF 负载扫描：Ramesh V2 为橙色虚线，V3 为绿色实线，V1 仅有1fF实测点。** 原库两条曲线分别注明单24T及24T+2INV。
+
+![Ramesh V1 V2 V3 及原库 FA24 实际输入驱动负载扫描](../../experiments/EXP020-Ramesh16T-M1M2/figures/ramesh-version-load-sweep.svg)
+
+**图3｜同2Fin原库6T与Ramesh V2、V3交叉参考**。图内标明 xAct3D 与 KLayout 提取器的差异。
+
+![2Fin 原库6T与Ramesh V2 V3 交叉参考](../../experiments/EXP020-Ramesh16T-M1M2/figures/ramesh-version-6T-2Fin-reference.svg)
+
+原图保留：[历史 V2 1fF 对比](../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png) · [历史 V2 负载曲线](../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png) · [历史 V2 同2Fin交叉参考](../../experiments/EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png) · [V3 原始负载扫描](../../experiments/EXP020-Ramesh16T-M1M2/figures/load-sweep.png)。
+
+原始证据：[EXP009完整报告](../../experiments/EXP009-Ramesh16T-DRC0/README.md) · [原库对比28组CSV](../../experiments/EXP009-Ramesh16T-DRC0/figures/fa24_comparison.csv) · [EXP020测量CSV](../../experiments/EXP020-Ramesh16T-M1M2/data/measurements.csv)。版本图只使用原实测数据，未新增仿真。
 
 ## 5. 进入实际算链后的对比（Ramesh V2，非本轮V3）
 
