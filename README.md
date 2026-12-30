@@ -9,13 +9,23 @@
 - 算链生成与设计空间探索：部分积、压缩树、常系数运算、近似计算、物理反馈。
 - 辅助模拟版图方法与可复现实验基础设施。
 
+## Topic ledgers / 二级专题台账
+
+- [算链拓扑与物理实现](topics/arithmetic-physical.md)
+- [FA：论文与标准单元数据汇总](topics/standard-cell-fa.md)
+
 ## Published experiments / 已发布实验
 
 | 实验 | 内容 | 已验证结果 |
 |---|---|---|
 | [EXP001 — 8×8 unsigned multiplier](experiments/EXP001-mul8/README.md) | Yosys/ABC → OpenROAD → SPEF/STA → GDS | 281 mapped cells；65536组功能对拍通过；详细布线0违例，实际提取后WNS +1408.56ps（宽松2ns约束） |
+| [EXP006 — 双行16T](experiments/EXP006-fa16-double-height/README.md) | 晶体管排列及过孔布线 | 10-site、线电容−6.47%，仍有DRC |
+| [EXP007 — Cell RC 后仿](experiments/EXP007-fa-rc-post/README.md) | 真实驱动、负载 sweep、RC比较 | 旧16T 1.064fJ、62.90ps |
+| [EXP008 — 旧16T DRC修复](experiments/EXP008-fa-drc/README.md) | 固定面积局部布线 | 实体tap DRC0，1.058fJ、62.42ps |
+| [EXP009 — 新16T DRC/PEX](experiments/EXP009-Ramesh16T-DRC0/README.md) | 真正版图和三路公平RC对比 | 实体tap DRC0；.977fJ、58.30ps |
+| [EXP016 — 2/8FA级联](experiments/EXP016-fa-cascade/README.md) | 真实Cell PEX等功能对照 | 8FA新16T能量降低39.08%，延时增加29.29%；非全树RC |
 
-更多单元级及算链实验在完成发布审查后追加。各实验保存完整运行入口、依赖版本、实际图件和测量数据；明确前仿、Cell PEX、全树 P&R/PEX 及签核的区别。ASAP7 是公开预测工艺，非可制造性或商业 signoff 认证。
+更多单元和算链实验在完成发布审查后追加。各实验保存完整运行入口、依赖版本、实际图件和测量数据；明确前仿、Cell PEX、全树 P&R/PEX 及签核的区别。ASAP7 是公开预测工艺，非可制造性或商业 signoff 认证。
 
 ## Run the first experiment
 
@@ -29,6 +39,17 @@ bash experiments/EXP001-mul8/run.sh
 ```
 
 [EXP001的真实版图、数据与复现说明](experiments/EXP001-mul8/README.md)。初始实验的完整运行已实测；重建脚本记录已执行的流程，尚未在全新机器独立二次回归。
+
+## Cell PEX / 单元及级联仿真
+
+```bash
+# 安装NumPy、Matplotlib到当前Python环境
+python -m pip install numpy matplotlib
+bash experiments/EXP009-Ramesh16T-DRC0/run.sh simulate
+bash experiments/EXP016-fa-cascade/run.sh micro
+bash experiments/EXP016-fa-cascade/run.sh csa
+```
+运行脚本恢复公开模型和仿真工具，可在每项实验 `src/` 直接查看、修改源码。历史归档有 GDS、RC、日志、数据及图，见 [ARTIFACTS.sha256](ARTIFACTS.sha256)。已复跑新16T 1fF及2FA R16，数值与历史一致；新机器完整下载恢复尚未二次验证。第三方许可见 [ASAP7 BSD-3-Clause](setup/ASAP7-LICENSE.txt)。
 
 ## Contribution / 协作
 

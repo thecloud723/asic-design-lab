@@ -1,0 +1,28 @@
+# FA 低功耗标准单元｜论文和实验汇总
+
+[返回总体路线](../README.md)
+
+目的：在公开预测工艺下筛选可用于压缩树的低功耗FA，比较真实版图、DRC/LVS、摆幅、输出沿和同激励RC。论文公开可读性和独立复现状态分别记录。
+
+| 技术路线 | 来源 | 公开实验 |
+|---|---|---|
+| 旧16T PTL | [Electronics 2023](https://doi.org/10.3390/electronics12153209) | [EXP006双行](../experiments/EXP006-fa16-double-height/README.md)、[EXP007 RC](../experiments/EXP007-fa-rc-post/README.md)、[EXP008 DRC0](../experiments/EXP008-fa-drc/README.md) |
+| 新16T Ramesh | [2026 7nm 16T](https://doi.org/10.1088/2631-8695/ae724e) | [EXP009](../experiments/EXP009-Ramesh16T-DRC0/README.md)：独立实际版图、原库参考与 PEX |
+| 级联与互补极性 | 同上两种FA及公开ASAP7原库 | [EXP016](../experiments/EXP016-fa-cascade/README.md)：2/8FA 真实单元RC级联 |
+| 26T 连续扩散 | [iCAST2025](https://doi.org/10.1109/ICAST68191.2025.11300211) | 公开实验待后续发布审查 |
+| 21T传输门 | [FTGHFA2025](https://journals.nirmauni.ac.in/index.php/technology/article/view/205) | 公开实验待后续发布审查 |
+| 多行布局方法 | [ISEDA2025](https://yibolin.com/publications/papers/CELL_ISEDA2025_Guo.pdf) | 公开实验待后续发布审查 |
+| 极少管数12T | [ISSCC2022 DIMC](https://doi.org/10.1109/ISSCC42614.2022.9731659) | 公开实验待后续发布审查 |
+| GDI 10T/16T | [2026论文](https://doi.org/10.1080/21681724.2026.2731905) | 摘要线索，缺详细原理图，尚未复现 |
+| TGDI FA | [2026论文](https://doi.org/10.1016/j.vlsi.2025.102594) | 摘要线索，缺Fig.1、3，尚未复现 |
+
+统一主对照组（TT、1fF、真实相同输入驱动，56有向转换、300ps）：
+
+| 实现 | 面积µm² | 能量fJ/转换 | 延时ps | 输出沿ps |
+|---|---:|---:|---:|---:|
+| 原库7.5T单24T，反相，3Fin | .20412 | 1.16867 | 50.99 | 36.29 |
+| 原库7.5T 24T+2INV，正相，3Fin | .29160 | 1.29918 | 45.66 | 13.28 |
+| 旧16T修复，正相，2Fin双6T | .23328 | 1.05775 | 62.42 | 57.74 |
+| 新16T修复，正相，2Fin双6T | .23328 | .97668 | 58.30 | 54.39 |
+
+新16T能量方向有优势，但输出极性、Fin和布局不同，必须通过等功能完整算链验证。前级驱动提供能量，不能只统计Cell VDD。下一步引入真实树级布线、完整RC及驱动/负载优化。  

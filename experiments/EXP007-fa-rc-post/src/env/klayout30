@@ -1,0 +1,10 @@
+#!/bin/bash
+set -e
+D=$(cd "$(dirname "$0")"; pwd)
+P=$(python -c 'import sys;from pathlib import Path;print(Path(sys.executable).parent.parent)')
+export LD_LIBRARY_PATH="$D/klayout-new/usr/lib/klayout:$D/klayout-new/usr/lib/x86_64-linux-gnu:$D/usrroot/usr/lib/x86_64-linux-gnu:$P/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export QT_QPA_PLATFORM=offscreen
+export RUBYLIB="$D/klayout-new/usr/lib/ruby/3.2.0:$D/klayout-new/usr/lib/x86_64-linux-gnu/ruby/3.2.0"
+export GEM_HOME="$D/klayout-new/usr/lib/ruby/gems/3.2.0"
+export PYTHONHOME="$P"
+exec "$D/klayout-new/usr/bin/klayout" "$@"
