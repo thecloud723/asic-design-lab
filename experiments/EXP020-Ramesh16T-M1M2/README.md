@@ -4,40 +4,42 @@
 >
 > **逻辑版本 FA-RAMESH16/V3**（父版本 V2，EXP009）。2026-12-30。独立 ASAP7 公开预测工艺实验，非商业工艺签核，非原论文版图复刻。本轮仅推进双行分支；单行/驱动全面比较仍属 V4。
 
-[原路线（EXP009）](../EXP009-Ramesh16T-DRC0/README.md)；[论文来源](https://doi.org/10.1088/2631-8695/ae724e)。原 Ramesh Fig.2 为16T并行 XOR/XNOR + Sum/Carry 传输门拓扑，沿用原晶体管网表和 2Fin。原 V2 虽完成内部 DRC0、带 tap LVS/RC，但使用 M4/M5。本轮硬约束为单 Cell 内 LIG/LISD、M1、M2、V0、V1，**禁止 M3 及以上金属和过孔**。
+[原路线（EXP009）](../EXP009-Ramesh16T-DRC0/README.md)；[论文来源](https://doi.org/10.1088/2631-8695/ae724e)。原 Ramesh Fig.2 为16T并行 XOR/XNOR + Sum/Carry 传输门拓扑，沿用原晶体管网表和 2Fin。原 V2 虽完成内部 DRC0、相邻放置 Tap Cell 后 LVS/RC，但使用 M4/M5。本轮硬约束为单 Cell 内 LIG/LISD、M1、M2、V0、V1，**禁止 M3 及以上金属和过孔**。
 
 ## 1. 结论
 
-真正完成 **9、10、12 sites，双6T行、2Fin的低层金属版图**。各版本独立 LVS 匹配、仅余两个 ACTIVE.LUP.1；带实际双行 tap fixture 后公开 DRC=0、body-aware 平坦 LVS 匹配、真实 RC 提取通过。9-site 486×432nm，名义面积 0.209952µm²，相对 V2 10-site 面积 **−10%**。同真实前级驱动、同负载 TT1fF 的56有向转换稳态检查全通过，总能量 0.963246fJ、最差延时 57.130ps。对同线程复跑 V2 0.976683fJ/58.303ps：能量 −1.38%、延时 −2.01%，输出 slew 56.31ps vs 54.39ps（慢3.53%）。
+完成 **9、10、12 个 site 宽、双6T行高、2Fin 的低层金属 FA 版图**。三种 FA 单独检查均 LVS 匹配，内部几何 DRC 为 0，仅剩两项 ACTIVE.LUP.1 阱接触检查；在 FA 右侧放置双行 Tap Cell 后，组合版图通过公开 DRC（0 项违例）、包含衬底/阱连接的 LVS 和 RC 提取。9-site 486×432nm，名义面积 0.209952µm²，相对 V2 10-site 面积 **−10%**。同真实前级驱动、同负载 TT1fF 的56有向转换稳态检查全通过，总能量 0.963246fJ、最差延时 57.130ps。对同线程复跑 V2 0.976683fJ/58.303ps：能量 −1.38%、延时 −2.01%，输出 slew 56.31ps vs 54.39ps（慢3.53%）。
 
 **低金属、几何合法、真实RC低功耗且紧凑的 Ramesh16T 可行；但不能直接等同完整可交付库 Cell：LEF/实际APR pin access、邻接/拼接组合和 Liberty 完整表征待做。**
 
 ## 2. 三种版图尺寸与实际版图
 
-| 9-site 真实 GDS / KLayout | 9-site 细金属示意 | 9-site 实体 tap 夹具 |
+**尺寸与阱接触说明：** ASAP7 一个 site 是 54 nm 的水平放置网格宽度。9-site 的 FA 自身宽 486 nm、高 432 nm（双6T行）。Tap Cell（阱接触单元）用于将 N-well 接到 VDD、P-well/衬底接到 VSS，通常可由周围多个标准单元共享。图三是在 FA 右侧增加 2-site 宽（108 nm）的双行 Tap Cell，验证组合版图是否满足阱接触 DRC 规则；FA 本体尺寸及电路不变。组合宽度 594 nm，不把 Tap Cell 面积计入 FA 名义面积。
+
+| FA 原始版图（486×432 nm） | 同一 FA 细金属示意 | FA + 右侧 Tap Cell（组合 DRC=0） |
 |:---:|:---:|:---:|
 | <a href="figures/layout-native.png"><img src="figures/layout-native.png" width="240"></a> | <a href="figures/layout-thin.png"><img src="figures/layout-thin.png" width="240"></a> | <a href="figures/tap-native.png"><img src="figures/tap-native.png" width="240"></a> |
 
 细金属示意根据同一真实 GDS 几何绘制，金属显示变细仅利于观察，不改变实际版图尺寸/连线。原始截图采用 ASAP7 KLayout 层显示配置。
 
-| 候选 | 行高/Fin | 名义面积 µm² | 独立DRC（几何+tap） | tap DRC / body-aware LVS | 独立RC C fF/R个数 | tap RC C fF/R个数 |
+| 候选 | 行高/Fin | 名义面积 µm² | FA单独DRC（几何+阱接触） | FA+Tap Cell DRC / 含阱连接LVS | FA单独RC C fF/R个数 | FA+Tap Cell RC C fF/R个数 |
 |---|---|---:|---|---|---|---|
 | 9-site |432nm/2Fin| **.209952** |0+2 | 0 / Match | .6934 /69 | .7090 /82 |
 | 10-site |432nm/2Fin| .233280 |0+2 | 0 / Match | .6946 /73 | .7102 /88 |
 | 12-site |432nm/2Fin| .279936 |0+2 | 0 / Match | .7102 /81 | .7255 /100 |
 | V2 10-site（对照） |432nm/2Fin| .233280 |0+2 | 0 / Match | .8417 /76 | .8572 /91 |
 
-9-site wire-capacitance 对 V2 −17.62%，不是完整业务功耗 −17.62%。单 Cell 面积不含周期共享 tap；9-site 附右侧2-site双行真实 tap 后夹具名义宽度594nm。
+9-site wire-capacitance 对 V2 −17.62%，不是完整业务功耗 −17.62%。表中名义面积仅指 FA 本体，不含相邻共享的 Tap Cell。
 
-[9-site实际GDS](layout/site9/fa16_12t.gds) · [tap GDS](layout/site9/tap_fixed.gds) · [层审计](layout/site9/layer-audit.json) · [draft LEF](layout/site9/abstract-draft.lef) · [9-site真实RC SPICE](layout/site9/pex.sp)
+[9-site实际GDS](layout/site9/fa16_12t.gds) · [FA 与 Tap Cell 组合 GDS](layout/site9/tap_fixed.gds) · [层审计](layout/site9/layer-audit.json) · [draft LEF](layout/site9/abstract-draft.lef) · [9-site真实RC SPICE](layout/site9/pex.sp)
 
 ## 3. 方法与修复路线
 
 - 从原 V2 相同晶体管拓扑及双行 placement 出发，严格使用两个 routing-metal layer 建图。早期顺序最短路径及随机顺序、行偏移、site宽度、保留/拆开扩散共享均多次堵塞。记录约2077个配置尝试（含不可放置参数及中止轮次的完成配置，不是2077个真实GDS）；独立DRC/LVS检查27个有编号候选，均LVS匹配。
 - 将逐网占用改为 negotiated-congestion/rip-up。对碰撞网多轮加代价、重布，找到无短路代理的12-site完整实连候选；真实deck初版出现72条DRC。代理间距不作为验收。
-- M2 via orientation 改正72→32；M1/M2连续线段合并、去掉转弯多余端延伸，32→9；去掉多余的XNP/XNN内部V1、消除CI两次层间切换，9→6；移除不需的内部V0/M1、A冗余M2 landing、修B单侧端包围与S上方转弯，6→2（仅两个tap）。实体tap后0。
+- M2 via orientation 改正72→32；M1/M2连续线段合并、去掉转弯多余端延伸，32→9；去掉多余的XNP/XNN内部V1、消除CI两次层间切换，9→6；移除不需的内部V0/M1、A冗余M2 landing、修B单侧端包围与S上方转弯，6→2（仅剩两项阱接触规则）。在 FA 右侧放置 Tap Cell 后 DRC 为 0。
 - 信号布线区最右实际仅至378nm左右，无需12-site宽度。剪掉空余 gate/site 边界并搬移独立VSS M2桥至右侧，10/9-site仍DRC0+body LVS；晶体管/主要信号路径不变。
-- B标签从同网狭窄旧landing移至M2水平段(270,72)nm，**仅文字标签变化、几何未变**；再次真实DRC/LVS/tap PEX通过（tap RC数值一致）。9-site独立RC及仿真来自标签移位前同几何版本。最终GDS为pinB版；route graph metrics是原始路径记录，最终层级以GDS与layer-audit为准。
+- B标签从同网狭窄旧landing移至M2水平段(270,72)nm，**仅文字标签变化、几何未变**；再次实际组合版图 DRC/LVS/RC 提取通过（含 Tap Cell 的 RC 数值一致）。9-site独立RC及仿真来自标签移位前同几何版本。最终GDS为pinB版；route graph metrics是原始路径记录，最终层级以GDS与layer-audit为准。
 
 | 阶段 | 实际DRC | 独立LVS |
 |---|---:|---|
@@ -45,8 +47,8 @@
 | M2 landing朝向修复 |32| match |
 | 连续线段及端部修复 |9| match |
 | 内部冗余V1/CI detour移除 |6| match |
-| 局部物理修复 |2（全是tap）| match |
-| 9-site + tap fixture |**0**| body-aware match |
+| 局部物理修复 |2（均为阱接触）| match |
+| 9-site FA + 右侧 Tap Cell |**0**| body-aware match |
 
 9-site原始形状数：M1(19/0)=56、M2(20/0)=40、V1(21/0)=34、V0(18/0)=53；没有M3+及上行via。包括power routing，非只核查信号网。LEF draft从实际几何选择pin rectangle并生成其余obstruction，仅M1/M2，未经LEF/OpenROAD完整legalize。B pin几何V2 landing代理从0个改至2个；A1、CI1、S5、CO5，使用两种可能的M3相位合并统计，不代表同一官方轨道相位下均可用。下一步应核对官方track grid/真实via enclosure、统一pin access及验证OpenROAD multi-cell abutment。禁止Cell内M3+不排斥在Cell外进行合法V2/M3接入。
 
@@ -59,9 +61,9 @@ KLayout CLI 0.30.14、ngspice44.2、公开ASAP7 RVT BSIM-CMG。TT0.7V/25℃，�
 | 原V1（重跑） |0/64| .985472 | .057815 | 59.431 | 56.264 |3 |
 | 原V2（重跑） |0/64| .976683 | .055180 | 58.303 | 54.393 |3 |
 | 初版12-site（DRC72，仅诊断） |0/64|1.018594|.064531|60.045|60.216|3|
-| **清零9-site** |0/64| **.963246** | .056084 | **57.130** | 56.313 |3 |
-| 清零9-site + tap |0/64| .963383 | .056103 |57.143|56.242|3 |
-| 清零10-site |0/64| .962173 | .056060 |57.128|56.311|3 |
+| **9-site FA（内部几何 DRC=0）** |0/64| **.963246** | .056084 | **57.130** | 56.313 |3 |
+| 9-site FA + Tap Cell |0/64| .963383 | .056103 |57.143|56.242|3 |
+| 10-site FA（内部几何 DRC=0） |0/64| .962173 | .056060 |57.128|56.311|3 |
 
 ![真实RC比较](figures/rc-compare.png)
 
