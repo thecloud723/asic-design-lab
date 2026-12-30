@@ -1,5 +1,9 @@
 # EXP016 — 两级 5:3 压缩器：三种 FA 的真实 Cell PEX 级联对比
 
+> **逻辑版本：** `TREE-CSA/V1` · Cell PEX级联；级间理想线 · [专题版本台账](../../topics/arithmetic-physical.md)
+>
+> EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。
+
 2026-12-29。目标：超越单 FA 对比，观察全摆幅、前级驱动、实际级联以及极性恢复开销对能量和时序的影响。**这是实际单 Cell GDS 提取 RC 的级联 SPICE，不是完整压缩树 APR、整网 RC 或 signoff。** Cell 之间直接连接、没有提取的跨 Cell 金属线 RC；面积仅为 Cell 名义面积和，不包括真实摆放占用、tap、间距、布线和公共输入驱动。模型为公开 ASAP7 predictive PDK，不代表商业工艺。
 
 ## 1. 相同功能、相同拓扑

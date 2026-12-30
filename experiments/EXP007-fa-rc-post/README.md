@@ -1,5 +1,9 @@
 # EXP007 — 16T FA 的真实 Cell RC 后仿
 
+> **逻辑版本：** `FA-PTL16/V4（RC实测证据）` · 多种16T布局及标准参考的后仿 · [专题版本台账](../../topics/standard-cell-fa.md)。历史候选尚未按“Cell内部禁止M3及以上”新硬约束完成验收。
+>
+> EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。
+
 公开 ASAP7、KLayout提取与 ngspice。统一实际前级驱动与负载，比较16T不同布局与原库24T+两颗独立INV构成的正相输出。**三Cell组合不等于单独28T标准单元。** 后续单24T对照及完整数据见[EXP009](../EXP009-Ramesh16T-DRC0/README.md)。
 
 ![真实RC：能量分解、负载、延时和波形](figures/RC-comparison.png)

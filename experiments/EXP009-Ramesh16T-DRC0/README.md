@@ -1,5 +1,9 @@
 # EXP009｜新7nm 16T：固定晶体管位置，消除内部DRC并完成RC后仿
 
+> **逻辑版本：** `FA-RAMESH16/V1、V2` · V1原候选，V2固定底层DRC修复；已知内部使用M4/M5，不满足新低层金属约束 · [专题版本台账](../../topics/standard-cell-fa.md)
+>
+> EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。
+
 2026-12-29，采用公开 ASAP7，非商业工艺签核。本实验集中推进 Ramesh 2026 新16T，固定晶体管位置。论文 [原文](https://doi.org/10.1088/2631-8695/ae724e)、[原始原理图 Fig.2](https://www.researchgate.net/figure/Architectural-view-showing-a-suggested-HFA_fig2_405179133)。公开可见的是电路图和 HSPICE 测试，并未找到作者原始 layout；本实验基线使用 [已有独立复现](Ramesh2026_16T_core.tar.gz) 的实际10-site GDS (v10s130141)，不是作者原版 layout。
 
 

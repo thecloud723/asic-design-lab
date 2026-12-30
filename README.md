@@ -2,36 +2,51 @@
 
 使用公开 PDK 和开源 EDA，开展可独立复现的 ASIC 运算电路、标准单元、物理布局与 PPA 探索。目标是研究逻辑拓扑与真实物理实现的联合优化，而非只测逻辑门数或单元面积。
 
-## Research roadmap / 研究路线
+## 1. 研究方向与版本树
 
-- 算链拓扑与物理布局：生成门级网表、固定相对位置、真实布线、寄生提取、等功能 PPA 对比。
-- 低功耗运算单元：FA、压缩器等公开电路拓扑，比较面积、全摆幅、驱动、RC、功耗。
-- 算链生成与设计空间探索：部分积、压缩树、常系数运算、近似计算、物理反馈。
-- 辅助模拟版图方法与可复现实验基础设施。
+当前公开12个独立实验报告。 两个主研究方向：**低功耗FA标准单元**、**压缩树/乘加网络相对布局**；数字后端底座和模拟版图是辅助方向。FA文献总数8，其中5篇电路已做实际GDS/RC、1篇布局方法独立验证、2篇待全文。每篇技术路线内部独立使用V1/V2等编号；EXP编号/原路径保持不变，计划版本清楚标为待做。
 
-## Topic ledgers / 二级专题台账
+```text
+ASIC 算链物理优化
+├─ 1. 低功耗 FA 标准单元设计（8篇核心论文）
+│  ├─ FA-PTL16：2023 16T
+│  │  ├─ V1/V2/V3：晶体管级、单行、双行 （历史版本保留，暂未公开）
+│  │  ├─ V4：双行布线寻优、RC       EXP006/007
+│  │  ├─ V5：DRC清零＋RC            EXP008
+│  │  └─ V6：禁止M3及以上             待做
+│  ├─ FA-RAMESH16：2026 16T
+│  │  ├─ V1：初始双行
+│  │  ├─ V2：DRC清零＋RC            EXP009
+│  │  ├─ V3：禁止M3及以上             待做
+│  │  └─ V4：低层金属单/双行比较    待做
+│  ├─ FA-ICAST26：V1/V2 26T         EXP010
+│  ├─ FA-FTGHFA21：V1 21T           EXP011
+│  │  └─ V2：局部DRC修复            未验收，暂未发布
+│  ├─ LAY-ISEDA25：多行布局方法     EXP012
+│  ├─ FA-DIMC：V1 12T / V2 14T     EXP013/017
+│  └─ FA-GDI26 / FA-TGDI26：V0      缺原理图
+├─ 2. 压缩树/乘加电路相对布局（TREE-CSA）
+│  ├─ V1：2/8FA Cell PEX，理想线    EXP016
+│  ├─ V2：2FA实际位置与全网RC       EXP018
+│  ├─ V3：8FA实际位置与全网RC       EXP018
+│  ├─ V4：Cell位置、朝向、间距寻优  待做
+│  └─ V5：同面积/时序约束PPA寻优    待做
+├─ 3. 开源数字后端实验底座
+│  └─ FLOW-MUL8/V1：8×8 P&R/SPEF    EXP001
+└─ 4. 模拟版图辅助探索
+   └─ AN-CTLE/V1：CTLE版图＋AC前仿  （暂未公开独立报告）
+```
 
-- [算链拓扑与物理实现](topics/arithmetic-physical.md)
-- [FA：论文与标准单元数据汇总](topics/standard-cell-fa.md)
+## 2. 专题台账与实验报告
 
-## Published experiments / 已发布实验
-
-| 实验 | 内容 | 已验证结果 |
+| 方向 | 专题入口 | 当前重点 |
 |---|---|---|
-| [EXP001 — 8×8 unsigned multiplier](experiments/EXP001-mul8/README.md) | Yosys/ABC → OpenROAD → SPEF/STA → GDS | 281 mapped cells；65536组功能对拍通过；详细布线0违例，实际提取后WNS +1408.56ps（宽松2ns约束） |
-| [EXP006 — 双行16T](experiments/EXP006-fa16-double-height/README.md) | 晶体管排列及过孔布线 | 10-site、线电容−6.47%，仍有DRC |
-| [EXP007 — Cell RC 后仿](experiments/EXP007-fa-rc-post/README.md) | 真实驱动、负载 sweep、RC比较 | 旧16T 1.064fJ、62.90ps |
-| [EXP008 — 旧16T DRC修复](experiments/EXP008-fa-drc/README.md) | 固定面积局部布线 | 实体tap DRC0，1.058fJ、62.42ps |
-| [EXP009 — 新16T DRC/PEX](experiments/EXP009-Ramesh16T-DRC0/README.md) | 真正版图和三路公平RC对比 | 实体tap DRC0；.977fJ、58.30ps |
-| [EXP010 — iCAST 26T](experiments/EXP010-iCAST26T/README.md) | 连续扩散、驱动恢复、DRC与PEX | 9T实体Tap DRC0，1.186fJ、59.66ps；7.5T仍有DRC |
-| [EXP011 — FTGHFA 21T](experiments/EXP011-FTGHFA21T/README.md) | 交替极性、双行真布局、PEX | 1.264fJ、50.33ps；仍有几何DRC |
-| [EXP012 — ISEDA多行布局](experiments/EXP012-ISEDA25-multirow/README.md) | 独立分行/路由搜索与局部修正 | 10-site，真实RC 1.089fJ、65.65ps；仍有DRC |
-| [EXP013 — ISSCC 12T](experiments/EXP013-ISSCC12T/README.md) | pass-gate、实体Tap DRC0、真实PEX | 0.890fJ、153.90ps，但59/112未过严格摆幅，不能等价替换 |
-| [EXP017 — 14T Sum 恢复](experiments/EXP017-fa14-restored/README.md) | 真实GDS，实体Tap DRC0，真实RC | 112/112全摆幅；1.002fJ、138.28ps，混合极性；仍不优于新16T |
-| [EXP016 — 2/8FA级联](experiments/EXP016-fa-cascade/README.md) | 真实Cell PEX等功能对照 | 8FA新16T能量降低39.08%，延时增加29.29%；非全树RC |
-| [EXP018 — 2/8FA完整物理布线](experiments/EXP018-fa-tree-physical/README.md) | 固定放置与真实布线、顶层DRC/LVS/PEX | 两网络DRC0/LVS match；8FA能量−39.04%，延时+18.28%，布局面积无优势 |
+| 1. FA标准单元设计 | [论文、V版本与实测数据](topics/standard-cell-fa.md) | 新16T现有版图是高层金属基线；下一阶段硬限制M1/M2，禁止M3+，重新搜索行高/面积、pin access及RC |
+| 2. 相对布局与PPA | [位置/布线版本与数据](topics/arithmetic-physical.md) | 2/8FA全网RC已完成，8FA省能39.04%、延时+18.28%；下一阶段搜索位置/朝向/间距并满足相同目标时序 |
+| 3. 开源数字流程底座 | [FLOW-MUL8/V1](experiments/EXP001-mul8/README.md) | 8×8组合乘法器实际P&R、SPEF、GDS及完整脚本 |
+| 4. 模拟版图辅助 | 独立实验暂未公开 | 模拟版图与后仿相关方法（辅助，不占主线） |
 
-更多单元和算链实验在完成发布审查后追加。各实验保存完整运行入口、依赖版本、实际图件和测量数据；明确前仿、Cell PEX、全树 P&R/PEX 及签核的区别。ASAP7 是公开预测工艺，非可制造性或商业 signoff 认证。
+每个专题按“论文方案→逻辑V版本→对应EXP证据”呈现，实验报告维护实际图片、脚本和数据；一级不重复大表。后续算术生成、近似计算、常系数复用、Agent/Harness等研究真正产出独立实验时再增加专题，避免空目录。
 
 ## Run the first experiment
 

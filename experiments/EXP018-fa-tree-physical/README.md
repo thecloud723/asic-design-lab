@@ -1,5 +1,9 @@
 # EXP018｜两级 5:3 与 8FA 压缩网络真实布线及 RC 后仿真
 
+> **逻辑版本：** `TREE-CSA/V2、V3` · V2 2FA、V3 8FA，均完整真实布线和全网RC · [专题版本台账](../../topics/arithmetic-physical.md)
+>
+> EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。
+
 **目标**：把 EXP016 的“Cell 提取 RC + 理想单元间连线”推进为完整物理组合电路：实际 GDS 版图、单元间真实金属/Via、顶层独立 DRC/LVS、全网提取 RC 后仿。ASAP7 public predictive PDK；与论文原工艺不同，不是商业签核。已完成 2FA 及 8FA 两种真实布线拓扑，见第4节。
 
 ## 1. 电路与物理实现

@@ -1,5 +1,9 @@
 # EXP001 — ASAP7 8×8 无符号组合乘法器
 
+> **逻辑版本：** `FLOW-MUL8/V1` · 开源数字后端实验底座；不属于单Cell版图 · [专题版本台账](../../README.md)
+>
+> EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。
+
 **2026-12-27，首次完整流程已通过。** 目标是搭建可重现的开源物理设计底座，暂不在时序、面积或功耗上寻优。实验完全使用公开 ASAP7 预测工艺和独立生成的 8×8 无符号乘法器 RTL。
 
 <a href="results/mul8-layout.png"><img src="results/mul8-layout.png" alt="真实 GDS 版图（KLayout 渲染）" width="520"></a>
