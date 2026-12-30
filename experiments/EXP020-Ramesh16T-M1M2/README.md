@@ -1,5 +1,7 @@
 # EXP020｜Ramesh 16T FA：仅 M1/M2 的实际双行标准单元
 
+> **所属论文/技术路线：** [查看论文思路、版本与实验汇总](../../topics/fa-papers/fa-ramesh16.md)
+>
 > **逻辑版本 FA-RAMESH16/V3**（父版本 V2，EXP009）。2026-12-30。独立 ASAP7 公开预测工艺实验，非商业工艺签核，非原论文版图复刻。本轮仅推进双行分支；单行/驱动全面比较仍属 V4。
 
 [原路线（EXP009）](../EXP009-Ramesh16T-DRC0/README.md)；[论文来源](https://doi.org/10.1088/2631-8695/ae724e)。原 Ramesh Fig.2 为16T并行 XOR/XNOR + Sum/Carry 传输门拓扑，沿用原晶体管网表和 2Fin。原 V2 虽完成内部 DRC0、带 tap LVS/RC，但使用 M4/M5。本轮硬约束为单 Cell 内 LIG/LISD、M1、M2、V0、V1，**禁止 M3 及以上金属和过孔**。

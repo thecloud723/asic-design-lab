@@ -1,5 +1,7 @@
 # EXP011｜2025 FTGHFA 21T：传输门 FA：交替极性前仿、ASAP7 双行布局与真实 RC 后仿
 
+> **所属论文/技术路线：** [查看论文思路、版本与实验汇总](../../topics/fa-papers/fa-ftghfa21.md)
+>
 > **逻辑版本：** `FA-FTGHFA21/V1` · 真实布局和单Cell RC；仍有几何DRC · [专题版本台账](../../topics/standard-cell-fa.md)。历史候选尚未按“Cell内部禁止M3及以上”新硬约束完成验收。
 >
 > EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。

@@ -1,5 +1,7 @@
 # EXP022｜FA-ICAST26/V3：9T/7.5T 单元内部禁止 M3+ 的实际版图
 
+> **所属论文/技术路线：** [查看论文思路、版本与实验汇总](../../topics/fa-papers/fa-icast26.md)
+>
 > 2026-12-30 · 父版本 [FA-ICAST26/V2a：EXP010 9T 18-site](../EXP010-iCAST26T/README.md) · [FA 总台账](../../topics/standard-cell-fa.md)
 
 **结论：找到两个 9T、30-site、2Fin 的 M1/M2-only 实际 GDS，均仅剩单独 Cell 的 tap 上下文标记；其中主候选 seed57065 完成实体 tap 拼接，开源 DRC=0、独立及 body-aware LVS 匹配，真实 RC 后仿与六组 PVT/负载检查全部通过。** 主候选面积 0.524880 µm²，比原 9T 18-site 大 66.7%；同口径能量、延时略升。这是 26T 低层金属限制的可实现性证明，不是面积/PPA 优胜或商业库签核。9T 是本独立 ASAP7 试验的自定义高度，不声称可直接插入原生 7.5T/6T 库的 SITE 行。

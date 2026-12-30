@@ -1,5 +1,7 @@
 # EXP010｜iCAST 2025 26T FA：连续扩散布局、驱动能力与 RC 后仿
 
+> **所属论文/技术路线：** [查看论文思路、版本与实验汇总](../../topics/fa-papers/fa-icast26.md)
+>
 > **逻辑版本：** `FA-ICAST26/V1a、V1b、V2a、V2b` · V1a 7.5T、V1b 9T基线；V2a 9T修复、V2b 7.5T修复 · [专题版本台账](../../topics/standard-cell-fa.md)。历史候选尚未按“Cell内部禁止M3及以上”新硬约束完成验收。
 >
 > EXP编号与原始报告、实验产物保持不变；逻辑V版本用于追踪设计变化。
