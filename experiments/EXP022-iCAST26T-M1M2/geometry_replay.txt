@@ -1,0 +1,1 @@
+Cell regenerated geometry identical to tap fixture child across all geometrical layers

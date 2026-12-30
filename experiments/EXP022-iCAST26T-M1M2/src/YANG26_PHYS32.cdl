@@ -1,0 +1,35 @@
+* Fig 4.2 inferred topology; RVT NFIN=2 adaptation, NOT original TSMC data
+.subckt YANG26_PHYS32 A B CI S CO VDD VSS
+MP1 pab A VDD VDD pmos_rvt l=20n nfin=2
+MP2 CB B pab VDD pmos_rvt l=20n nfin=2
+MP3 pcab A VDD VDD pmos_rvt l=20n nfin=2
+MP4 pcab B VDD VDD pmos_rvt l=20n nfin=2
+MP5 CB CI pcab VDD pmos_rvt l=20n nfin=2
+MP6 psl B VDD VDD pmos_rvt l=20n nfin=2
+MP7 SB CB psl VDD pmos_rvt l=20n nfin=2
+MP8 psr A psl VDD pmos_rvt l=20n nfin=2
+MP9 psr CB VDD VDD pmos_rvt l=20n nfin=2
+MP10 SB CI psr VDD pmos_rvt l=20n nfin=2
+MP11 psr A psl VDD pmos_rvt l=20n nfin=2
+MP12 SB SB SB VDD pmos_rvt l=20n nfin=2
+MIP1 S SB VDD VDD pmos_rvt l=20n nfin=2
+MIP2 CO CB VDD VDD pmos_rvt l=20n nfin=2
+MIP3 S SB VDD VDD pmos_rvt l=20n nfin=2
+MIP4 CO CB VDD VDD pmos_rvt l=20n nfin=2
+MN1 nab A VSS VSS nmos_rvt l=20n nfin=2
+MN2 CB B nab VSS nmos_rvt l=20n nfin=2
+MN3 ncab A VSS VSS nmos_rvt l=20n nfin=2
+MN4 ncab B VSS VSS nmos_rvt l=20n nfin=2
+MN5 CB CI ncab VSS nmos_rvt l=20n nfin=2
+MN6 nsl B VSS VSS nmos_rvt l=20n nfin=2
+MN7 SB CB nsl VSS nmos_rvt l=20n nfin=2
+MN8 nsr A nsl VSS nmos_rvt l=20n nfin=2
+MN9 nsr CB VSS VSS nmos_rvt l=20n nfin=2
+MN10 SB CI nsr VSS nmos_rvt l=20n nfin=2
+MN11 nsr A nsl VSS nmos_rvt l=20n nfin=2
+MN12 SB SB SB VSS nmos_rvt l=20n nfin=2
+MIN1 S SB VSS VSS nmos_rvt l=20n nfin=2
+MIN2 CO CB VSS VSS nmos_rvt l=20n nfin=2
+MIN3 S SB VSS VSS nmos_rvt l=20n nfin=2
+MIN4 CO CB VSS VSS nmos_rvt l=20n nfin=2
+.ends YANG26_PHYS32

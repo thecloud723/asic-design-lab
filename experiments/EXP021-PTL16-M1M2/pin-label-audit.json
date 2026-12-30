@@ -1,0 +1,58 @@
+[
+  {
+    "pin": "VSS",
+    "layer": 19,
+    "x_nm": 27.0,
+    "y_nm": 0.0,
+    "on_metal": true
+  },
+  {
+    "pin": "VDD",
+    "layer": 19,
+    "x_nm": 27.0,
+    "y_nm": 216.0,
+    "on_metal": true
+  },
+  {
+    "pin": "VSS",
+    "layer": 19,
+    "x_nm": 27.0,
+    "y_nm": 432.0,
+    "on_metal": true
+  },
+  {
+    "pin": "CO",
+    "layer": 19,
+    "x_nm": 324.0,
+    "y_nm": 252.0,
+    "on_metal": true
+  },
+  {
+    "pin": "S",
+    "layer": 20,
+    "x_nm": 108.0,
+    "y_nm": 396.0,
+    "on_metal": true
+  },
+  {
+    "pin": "CI",
+    "layer": 20,
+    "x_nm": 81.0,
+    "y_nm": 252.0,
+    "on_metal": true
+  },
+  {
+    "pin": "A",
+    "layer": 20,
+    "x_nm": 216.0,
+    "y_nm": 126.0,
+    "on_metal": true
+  },
+  {
+    "pin": "B",
+    "layer": 20,
+    "x_nm": 135.0,
+    "y_nm": 180.0,
+    "on_metal": true
+  }
+]
