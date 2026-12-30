@@ -85,6 +85,67 @@ KLayout CLI 0.30.14、ngspice44.2、公开ASAP7 RVT BSIM-CMG。TT0.7V/25℃，�
 
 [完整测量汇总CSV](data/measurements.csv) · [源码/原始报告/全测量JSON及波形节选CSV复现包](EXP020-artifacts.tar.gz)；完整DAT可按同一56-transition SPICE脚本重跑。真实GDS、DRC/LVS报告、PEX均已保留，未发布第三方模型和工具本体。
 
+## 4A. 与 ASAP7 原库 FA 的 PPA 对比（含最新 V3）
+
+**基线定义：** 原库 24T 是真实单颗标准单元，输出为反相 SN/CON；24T+2INV 是原库 FA 加两颗独立反相器的正相 S/CO 组合，不是单独设计的紧凑28T Cell。Ramesh16T 是单颗正相 S/CO Cell。必须同时保留单24T与24T+2INV两个对照，不能只用三个单元组合衬托16T。
+
+### A. 单 Cell RC 后仿：TT、每输出1fF、实际输入驱动
+
+历史基线取自 EXP009 已完成的28组真实 RC 测量；V3 取自 EXP020 的9-site实际低层金属版图。均使用 ASAP7 RVT、TT 0.7V/25℃、20ps输入沿、相同两级2Fin输入缓冲、56个有向转换/112稳态样本、300ps转换窗口，全部通过各自极性的功能检查。**原库7.5T FA 为3Fin，Ramesh 为2Fin，输出极性也不全相同；是同激励交叉对照，不是严格同Fin、同极性的替代签核。** 两个外加INV的级间连线是理想线。
+
+| 方案 | 输出 / Fin | 名义面积 µm² | Cell供电 fJ | 前级及输入 fJ | 总能量 fJ | 等效功耗 µW | 最差延时 ps | 最慢输出沿 ps | 毛刺 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 原库 7.5T 24T（单Cell） | SN/CON / 3 | .204120 | .53518 | .63349 | 1.16867 | 3.896 | 50.99 | 36.29 | 6 |
+| 原库 7.5T 24T+2INV（三Cell） | S/CO / 3 | .291600 | .66576 | .63342 | 1.29918 | 4.331 | 45.66 | 13.28 | 0 |
+| Ramesh V1（10-site） | S/CO / 2 | .233280 | .057815 | .927657 | .985472 | 3.285 | 59.431 | 56.264 | 3 |
+| Ramesh V2（10-site） | S/CO / 2 | .233280 | .055180 | .921503 | .976683 | 3.256 | 58.303 | 54.393 | 3 |
+| **Ramesh V3（9-site，M1/M2）** | S/CO / 2 | **.209952** | .056084 | .907162 | **.963246** | **3.211** | 57.130 | 56.313 | 3 |
+
+V3 相对原库基线，使用已测数值计算的差异（正值表示增加）：
+
+| 对照 | 面积 | 总能量 | 最差延时 |
+|---|---:|---:|---:|
+| 原库单24T | +2.86% | **−17.58%** | +12.04% |
+| 原库24T+2INV | **−28.00%** | **−25.86%** | +25.12% |
+| Ramesh V2 | −10.00% | −1.38% | −2.01% |
+
+等效功耗是总能量除以300ps窗口，不是实际业务平均功耗。传输门从输入端取能，必须将前级驱动能量计入，不能只看 FA 的 VDD。V3 的输出沿仍比原库慢；较省能量不意味着相同目标时序下必然更优。单颗紧凑正相28T 尚无独立版图与测量，不将24T+2INV冒充该基线。
+
+### B. 负载变化（实际输入驱动，延时 ps / 总能量 fJ）
+
+| 每个输出负载 | 原库7.5T 单24T | 原库7.5T 24T+2INV | Ramesh V2 | Ramesh V3 |
+|---|---:|---:|---:|---:|
+| 0.5fF | 41.45 / 1.00945 | 43.55 / 1.15189 | 46.21 / .82327 | 45.078 / .809703 |
+| 1fF | 50.99 / 1.16867 | 45.66 / 1.29918 | 58.30 / .97668 | 57.130 / .963246 |
+| 2fF | 69.69 / 1.47692 | 49.77 / 1.58649 | 81.38 / 1.27398 | 80.140 / 1.260460 |
+
+负载越大，Ramesh 延时及输出沿的劣势越明显。V2 的历史理想电压源1fF参考（延时/能量）：单24T 37.03/.55813；24T+2INV 31.75/.68900；V2 31.28/.40029。**V3 未测同组理想源结果**，不要用理想源代替实际驱动比较。
+
+### C. 同 2Fin 的原库6T交叉参考（不同 RC 提取器）
+
+| 方案 | 输出 | 名义面积 µm² | 总能量 fJ | 最差延时 ps | 最慢输出沿 ps |
+|---|---|---:|---:|---:|---:|
+| 原库6T 单24T | SN/CON | .163296 | 1.31421 | 74.20 | 59.44 |
+| 原库6T 24T+2INV | S/CO | .233280 | 1.50201 | 70.87 | 22.55 |
+| Ramesh V2（前次交叉参考） | S/CO | .233280 | .97674 | 58.31 | 54.38 |
+| Ramesh V3（本轮） | S/CO | .209952 | .963246 | 57.130 | 56.313 |
+
+原库6T使用官方 xAct3D RC，而 Ramesh 使用 KLayout RC。虽都是2Fin，但提取器、单/双行高及部分极性不同，仅供参考。不可直接宣称同Fin严格 PPA 收益。
+
+### D. 曲线与原始数据
+
+| 历史 V2 与原库单24T/24T+2INV（1fF） | 历史 V2 与原库负载扫描 |
+| :---: | :---: |
+| <a href="../EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png"><img src="../EXP009-Ramesh16T-DRC0/figures/FA24_1fF_comparison.png" width="345" alt="V2与原库1fF对比"></a> | <a href="../EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png"><img src="../EXP009-Ramesh16T-DRC0/figures/FA24_load_comparison.png" width="345" alt="V2与原库负载扫描"></a> |
+
+| 同2Fin的历史6T原库交叉参考 | V3 最新负载扫描 |
+| :---: | :---: |
+| <a href="../EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png"><img src="../EXP009-Ramesh16T-DRC0/figures/FA24_6T_cross_reference.png" width="345" alt="同2Fin历史对照"></a> | <a href="../EXP020-Ramesh16T-M1M2/figures/load-sweep.png"><img src="../EXP020-Ramesh16T-M1M2/figures/load-sweep.png" width="345" alt="V3真实RC负载扫描"></a> |
+
+历史图为 V2 的实测数据，V3 数值见上表及最新扫描图，不把旧曲线标成V3。原始证据：[EXP009完整报告](../EXP009-Ramesh16T-DRC0/README.md) · [原库对比28组CSV](../EXP009-Ramesh16T-DRC0/figures/fa24_comparison.csv) · [EXP020测量CSV](../EXP020-Ramesh16T-M1M2/data/measurements.csv)。本节从两次已完成的实验结果汇总，未开展新的库 FA 仿真。
+
+**算链关联：** [EXP016 2/8FA单元RC级联](../EXP016-fa-cascade/README.md) 和 [EXP018 2/8FA完整顶层物理RC](../EXP018-fa-tree-physical/README.md) 已用 Ramesh V2 与原库24T交替极性进行等功能对比；完整8FA V2能量−39.04%、延时+18.28%。V3 的完整算链实验尚未完成。
+
 ## 5. 重建
 
 先按公开 EXP009 恢复 pinned ASAP7 DRC/LVS deck、KLayout Python/CLI 0.30.14、公开 ngspice44.2/OSDI模型。解包本目录artifacts后设置 PYTHONPATH、ASAP7_VALIDATOR、SPICE_ENV，执行 bash src/replay.sh（此整合脚本尚未从全新环境端到端重跑；脚本对应实际已执行各阶段）。Pin B/9-site final几何、图、数字均来自实际工具。商业DRC/LVS、实际APR、库时序表征和多级算链实际PPA均尚未在本轮验收。
