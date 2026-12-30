@@ -8,7 +8,7 @@
 |---|---|---|
 | 旧16T PTL | [Electronics 2023](https://doi.org/10.3390/electronics12153209) | [EXP006双行](../experiments/EXP006-fa16-double-height/README.md)、[EXP007 RC](../experiments/EXP007-fa-rc-post/README.md)、[EXP008 DRC0](../experiments/EXP008-fa-drc/README.md) |
 | 新16T Ramesh | [2026 7nm 16T](https://doi.org/10.1088/2631-8695/ae724e) | [EXP009](../experiments/EXP009-Ramesh16T-DRC0/README.md)：独立实际版图、原库参考与 PEX |
-| 级联与互补极性 | 同上两种FA及公开ASAP7原库 | [EXP016](../experiments/EXP016-fa-cascade/README.md)：2/8FA 真实单元RC级联 |
+| 级联与互补极性 | 同上两种FA及公开ASAP7原库 | [EXP016](../experiments/EXP016-fa-cascade/README.md)：2/8FA 真实单元RC级联；[EXP018](../experiments/EXP018-fa-tree-physical/README.md)：实际顶层布线与全RC，8FA能量−39.04%，延时+18.28%，无面积优势 |
 | 26T 连续扩散 | [iCAST2025](https://doi.org/10.1109/ICAST68191.2025.11300211) | [EXP010](../experiments/EXP010-iCAST26T/README.md)：9T实体Tap DRC0、RC实测 |
 | 21T传输门 | [FTGHFA2025](https://journals.nirmauni.ac.in/index.php/technology/article/view/205) | [EXP011](../experiments/EXP011-FTGHFA21T/README.md)：实际双行、RC实测，DRC未清 |
 | 多行布局方法 | [ISEDA2025](https://yibolin.com/publications/papers/CELL_ISEDA2025_Guo.pdf) | [EXP012](../experiments/EXP012-ISEDA25-multirow/README.md)：独立多行算法、局部重布及RC |
@@ -26,7 +26,7 @@
 | 旧16T修复，正相，2Fin双6T | .23328 | 1.05775 | 62.42 | 57.74 |
 | 新16T修复，正相，2Fin双6T | .23328 | .97668 | 58.30 | 54.39 |
 
-新16T能量方向有优势，但输出极性、Fin和布局不同，必须通过等功能完整算链验证。前级驱动提供能量，不能只统计Cell VDD。下一步引入真实树级布线、完整RC及驱动/负载优化。  
+新16T能量方向有优势，但输出极性、Fin和布局不同，必须通过等功能完整算链验证。前级驱动提供能量，不能只统计Cell VDD。EXP018已引入真实树级布线与完整RC；后续需在匹配驱动与时序目标下开展面积、负载和物理寻优。  
 
 
 其它路线的后仿摘要（详细激励和Fin见各报告；不直接混入上面统一主表）：

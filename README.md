@@ -29,6 +29,7 @@
 | [EXP013 — ISSCC 12T](experiments/EXP013-ISSCC12T/README.md) | pass-gate、实体Tap DRC0、真实PEX | 0.890fJ、153.90ps，但59/112未过严格摆幅，不能等价替换 |
 | [EXP017 — 14T Sum 恢复](experiments/EXP017-fa14-restored/README.md) | 真实GDS，实体Tap DRC0，真实RC | 112/112全摆幅；1.002fJ、138.28ps，混合极性；仍不优于新16T |
 | [EXP016 — 2/8FA级联](experiments/EXP016-fa-cascade/README.md) | 真实Cell PEX等功能对照 | 8FA新16T能量降低39.08%，延时增加29.29%；非全树RC |
+| [EXP018 — 2/8FA完整物理布线](experiments/EXP018-fa-tree-physical/README.md) | 固定放置与真实布线、顶层DRC/LVS/PEX | 两网络DRC0/LVS match；8FA能量−39.04%，延时+18.28%，布局面积无优势 |
 
 更多单元和算链实验在完成发布审查后追加。各实验保存完整运行入口、依赖版本、实际图件和测量数据；明确前仿、Cell PEX、全树 P&R/PEX 及签核的区别。ASAP7 是公开预测工艺，非可制造性或商业 signoff 认证。
 
