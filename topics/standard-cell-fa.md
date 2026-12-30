@@ -13,6 +13,7 @@
 | 21T传输门 | [FTGHFA2025](https://journals.nirmauni.ac.in/index.php/technology/article/view/205) | [EXP011](../experiments/EXP011-FTGHFA21T/README.md)：实际双行、RC实测，DRC未清 |
 | 多行布局方法 | [ISEDA2025](https://yibolin.com/publications/papers/CELL_ISEDA2025_Guo.pdf) | [EXP012](../experiments/EXP012-ISEDA25-multirow/README.md)：独立多行算法、局部重布及RC |
 | 极少管数12T | [ISSCC2022 DIMC](https://doi.org/10.1109/ISSCC42614.2022.9731659) | [EXP013](../experiments/EXP013-ISSCC12T/README.md)：真实GDS、Tap DRC0；严格摆幅失败 |
+| 12T的14T恢复（普通A/B输入，SN/CO） | [公开专利Fig.6](https://patents.google.com/patent/US20230266943A1/en) 的独立恢复方案 | [EXP017](../experiments/EXP017-fa14-restored/README.md)：真实GDS、实体Tap DRC0、112/112严格摆幅；延时劣于16T |
 | GDI 10T/16T | [2026论文](https://doi.org/10.1080/21681724.2026.2731905) | 摘要线索，缺详细原理图，尚未复现 |
 | TGDI FA | [2026论文](https://doi.org/10.1016/j.vlsi.2025.102594) | 摘要线索，缺Fig.1、3，尚未复现 |
 
@@ -36,3 +37,4 @@
 | FTGHFA21T 双6T | .303264 | 1.26374 | 50.33 | 仍有DRC |
 | ISEDA多行10-site | .23328 | 1.08910 | 65.65 | 局部修正，仍有DRC |
 | DIMC12T 7.5T（独立cell面积；Tap fixture后仿） | .20412 | .88983 | 153.90 | 59/112严格摆幅失败，非等价FA |
+| DIMC12T派生14T（独立cell面积；Tap fixture后仿） | .24786 | 1.00169 | 138.28 | 112/112严格摆幅通过，混合SN/CO极性；非等价FA |
