@@ -23,6 +23,10 @@
 | [EXP007 — Cell RC 后仿](experiments/EXP007-fa-rc-post/README.md) | 真实驱动、负载 sweep、RC比较 | 旧16T 1.064fJ、62.90ps |
 | [EXP008 — 旧16T DRC修复](experiments/EXP008-fa-drc/README.md) | 固定面积局部布线 | 实体tap DRC0，1.058fJ、62.42ps |
 | [EXP009 — 新16T DRC/PEX](experiments/EXP009-Ramesh16T-DRC0/README.md) | 真正版图和三路公平RC对比 | 实体tap DRC0；.977fJ、58.30ps |
+| [EXP010 — iCAST 26T](experiments/EXP010-iCAST26T/README.md) | 连续扩散、驱动恢复、DRC与PEX | 9T实体Tap DRC0，1.186fJ、59.66ps；7.5T仍有DRC |
+| [EXP011 — FTGHFA 21T](experiments/EXP011-FTGHFA21T/README.md) | 交替极性、双行真布局、PEX | 1.264fJ、50.33ps；仍有几何DRC |
+| [EXP012 — ISEDA多行布局](experiments/EXP012-ISEDA25-multirow/README.md) | 独立分行/路由搜索与局部修正 | 10-site，真实RC 1.089fJ、65.65ps；仍有DRC |
+| [EXP013 — ISSCC 12T](experiments/EXP013-ISSCC12T/README.md) | pass-gate、实体Tap DRC0、真实PEX | 0.890fJ、153.90ps，但59/112未过严格摆幅，不能等价替换 |
 | [EXP016 — 2/8FA级联](experiments/EXP016-fa-cascade/README.md) | 真实Cell PEX等功能对照 | 8FA新16T能量降低39.08%，延时增加29.29%；非全树RC |
 
 更多单元和算链实验在完成发布审查后追加。各实验保存完整运行入口、依赖版本、实际图件和测量数据；明确前仿、Cell PEX、全树 P&R/PEX 及签核的区别。ASAP7 是公开预测工艺，非可制造性或商业 signoff 认证。

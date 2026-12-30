@@ -9,10 +9,10 @@
 | 旧16T PTL | [Electronics 2023](https://doi.org/10.3390/electronics12153209) | [EXP006双行](../experiments/EXP006-fa16-double-height/README.md)、[EXP007 RC](../experiments/EXP007-fa-rc-post/README.md)、[EXP008 DRC0](../experiments/EXP008-fa-drc/README.md) |
 | 新16T Ramesh | [2026 7nm 16T](https://doi.org/10.1088/2631-8695/ae724e) | [EXP009](../experiments/EXP009-Ramesh16T-DRC0/README.md)：独立实际版图、原库参考与 PEX |
 | 级联与互补极性 | 同上两种FA及公开ASAP7原库 | [EXP016](../experiments/EXP016-fa-cascade/README.md)：2/8FA 真实单元RC级联 |
-| 26T 连续扩散 | [iCAST2025](https://doi.org/10.1109/ICAST68191.2025.11300211) | 公开实验待后续发布审查 |
-| 21T传输门 | [FTGHFA2025](https://journals.nirmauni.ac.in/index.php/technology/article/view/205) | 公开实验待后续发布审查 |
-| 多行布局方法 | [ISEDA2025](https://yibolin.com/publications/papers/CELL_ISEDA2025_Guo.pdf) | 公开实验待后续发布审查 |
-| 极少管数12T | [ISSCC2022 DIMC](https://doi.org/10.1109/ISSCC42614.2022.9731659) | 公开实验待后续发布审查 |
+| 26T 连续扩散 | [iCAST2025](https://doi.org/10.1109/ICAST68191.2025.11300211) | [EXP010](../experiments/EXP010-iCAST26T/README.md)：9T实体Tap DRC0、RC实测 |
+| 21T传输门 | [FTGHFA2025](https://journals.nirmauni.ac.in/index.php/technology/article/view/205) | [EXP011](../experiments/EXP011-FTGHFA21T/README.md)：实际双行、RC实测，DRC未清 |
+| 多行布局方法 | [ISEDA2025](https://yibolin.com/publications/papers/CELL_ISEDA2025_Guo.pdf) | [EXP012](../experiments/EXP012-ISEDA25-multirow/README.md)：独立多行算法、局部重布及RC |
+| 极少管数12T | [ISSCC2022 DIMC](https://doi.org/10.1109/ISSCC42614.2022.9731659) | [EXP013](../experiments/EXP013-ISSCC12T/README.md)：真实GDS、Tap DRC0；严格摆幅失败 |
 | GDI 10T/16T | [2026论文](https://doi.org/10.1080/21681724.2026.2731905) | 摘要线索，缺详细原理图，尚未复现 |
 | TGDI FA | [2026论文](https://doi.org/10.1016/j.vlsi.2025.102594) | 摘要线索，缺Fig.1、3，尚未复现 |
 
@@ -26,3 +26,13 @@
 | 新16T修复，正相，2Fin双6T | .23328 | .97668 | 58.30 | 54.39 |
 
 新16T能量方向有优势，但输出极性、Fin和布局不同，必须通过等功能完整算链验证。前级驱动提供能量，不能只统计Cell VDD。下一步引入真实树级布线、完整RC及驱动/负载优化。  
+
+
+其它路线的后仿摘要（详细激励和Fin见各报告；不直接混入上面统一主表）：
+
+| 实现 | 面积µm² | 能量fJ/转换 | 延时ps | 限制 |
+|---|---:|---:|---:|---|
+| iCAST26T 9T（独立cell面积；Tap fixture后仿） | .314928 | 1.18630 | 59.66 | 56转换，实体Tap DRC0 |
+| FTGHFA21T 双6T | .303264 | 1.26374 | 50.33 | 仍有DRC |
+| ISEDA多行10-site | .23328 | 1.08910 | 65.65 | 局部修正，仍有DRC |
+| DIMC12T 7.5T（独立cell面积；Tap fixture后仿） | .20412 | .88983 | 153.90 | 59/112严格摆幅失败，非等价FA |
