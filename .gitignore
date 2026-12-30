@@ -1,0 +1,9 @@
+cache/
+tools/
+platforms/
+__pycache__/
+*.pyc
+*.partial
+mplcache/
+*.odb
+*.dat
