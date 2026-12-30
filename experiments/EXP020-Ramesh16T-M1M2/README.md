@@ -155,3 +155,11 @@ V3 相对原库基线，使用已测数值计算的差异（正值表示增加�
 ## 5. 重建
 
 先按公开 EXP009 恢复 pinned ASAP7 DRC/LVS deck、KLayout Python/CLI 0.30.14、公开 ngspice44.2/OSDI模型。解包本目录artifacts后设置 PYTHONPATH、ASAP7_VALIDATOR、SPICE_ENV，执行 bash src/replay.sh（此整合脚本尚未从全新环境端到端重跑；脚本对应实际已执行各阶段）。Pin B/9-site final几何、图、数字均来自实际工具。商业DRC/LVS、实际APR、库时序表征和多级算链实际PPA均尚未在本轮验收。
+
+## 毛刺定位补充实验（2026-12-30）
+
+原 V3 56 种跳变精确复现：S 有 3 处静态阈值毛刺（14.76/21.96/19.01ps），另有 CO 动态重越 1 处（3.68ps）。24 个单输入跳变未发现静态阈值毛刺。CI 直达与 A/B 经 XOR/XNOR 的路径时序差、多输入竞争共同作用；去掉 FA RC 仍有毛刺。CI 激励后移 15ps，在 TT/1fF 时静态/动态阈值毛刺均为 0（112/112 稳态通过），但 TT/0.5fF 仍有 3+1 处。只作路径平衡诊断，不是 V4 实物版图或 PPA 结论。
+
+[详细根因、波形、偏斜扫描、PVT/负载及可重放脚本](glitch/README.md)
+
+![真实后仿波形](glitch/waveforms.svg)

@@ -1,0 +1,63 @@
+[
+  {
+    "CI_delay_ps": 0,
+    "glitches": [
+      {
+        "transition": "000->011",
+        "out": "S",
+        "extreme_V": 0.399156804,
+        "width_ps": 14.76306224479043
+      },
+      {
+        "transition": "001->010",
+        "out": "S",
+        "extreme_V": 0.231771638,
+        "width_ps": 21.957483715347564
+      },
+      {
+        "transition": "111->010",
+        "out": "S",
+        "extreme_V": 0.288234447,
+        "width_ps": 19.005129466849958
+      }
+    ],
+    "worst_delay_from_AB_source_ps": 57.12975112971526,
+    "mean_total_energy_fJ": 0.9632461964664488,
+    "failed_stable_pin_checks": 0
+  },
+  {
+    "CI_delay_ps": 5,
+    "glitches": [
+      {
+        "transition": "000->011",
+        "out": "S",
+        "extreme_V": 0.350912604,
+        "width_ps": 3.1443819776424533
+      }
+    ],
+    "worst_delay_from_AB_source_ps": 56.94911381299971,
+    "mean_total_energy_fJ": 0.9458268214719071,
+    "failed_stable_pin_checks": 0
+  },
+  {
+    "CI_delay_ps": 10,
+    "glitches": [],
+    "worst_delay_from_AB_source_ps": 56.856822800404004,
+    "mean_total_energy_fJ": 0.9404153218046043,
+    "failed_stable_pin_checks": 0
+  },
+  {
+    "CI_delay_ps": 15,
+    "glitches": [],
+    "worst_delay_from_AB_source_ps": 58.34601690415843,
+    "mean_total_energy_fJ": 0.9448872778444117,
+    "failed_stable_pin_checks": 0
+  },
+  {
+    "CI_delay_ps": 20,
+    "glitches": [],
+    "worst_delay_from_AB_source_ps": 63.34600308004205,
+    "mean_total_energy_fJ": 0.9568162715748382,
+    "failed_stable_pin_checks": 0
+  }
+]
