@@ -2,7 +2,7 @@
 
 [返回FA专题总览](../standard-cell-fa.md) · [返回实验室总览](../../README.md)
 
-路线ID：`FA-RAMESH16` · 实验报告数：2个公开（V1–V3） · 更新：2026-12-30
+路线ID：`FA-RAMESH16` · 实验报告数：3个公开（V1–V4） · 更新：2026-12-30
 
 ## 1. 论文的研究对象与技术思路
 
@@ -23,7 +23,7 @@ V1/V2是10-site双6T初版及固定面积DRC修复，V3严格仅用M1/M2并重�
 | `V1` | 双6T、10-site、2Fin初始布局 | 未按M1/M2约束验收 | 初选10项DRC（8项几何+2项阱接触），实际RC 0.98547fJ/59.43ps | [EXP009](../../experiments/EXP009-Ramesh16T-DRC0/README.md) |
 | `V2` | 双6T、10-site、固定底层，M2以上局部修复 | 已使用M4/M5；不满足低层金属约束 | 内部几何DRC0；相邻放置 Tap Cell 后 DRC0/LVS；0.97668fJ/58.30ps | [EXP009](../../experiments/EXP009-Ramesh16T-DRC0/README.md) |
 | `V3` | 严格禁止M3及以上；重新排列晶体管、扩散共享、低层路由 | LIG/LISD + M1/M2 | 双6T 9/10/12-site 均在相邻放置 Tap Cell 后 DRC0/LVS/RC；9-site .209952µm²、.963246fJ/57.13ps；5组全幅 | [EXP020](../../experiments/EXP020-Ramesh16T-M1M2/README.md) |
-| `V4` | V3基础上比较单行/双行、site和驱动 | 同V3硬约束 | 待做：相同功能/Fin/负载下寻优，验收pin access及RC | — |
+| `V4a/V4b` | 选择性1Fin，保持V3 9-site双6T、M1/M2几何不变 | 同V3硬约束；5个真实GDS带Tap DRC0、LVS/PEX | V4a .84813fJ/58.563ps，TT1fF静态/动态毛刺均0；0.5fF仍有毛刺 | [EXP026](../../experiments/EXP026-Ramesh16T-glitch-balance/README.md) |
 
 V编号在本论文/路线内独立，EXP是永久证据包编号。多个V可共用一个EXP；版本和实验数不能相加。失败/未验收与待做明确区分。
 
@@ -115,17 +115,33 @@ V3 相对原库基线，使用已测数值计算的差异（正值表示增加�
 
 [EXP016：Cell RC级联报告](../../experiments/EXP016-fa-cascade/README.md) · [EXP018：完整布局、RC与真实波形](../../experiments/EXP018-fa-tree-physical/README.md)
 
-## 6. 实验报告入口（2个公开）
+## 6. 实验报告入口（3个公开）
+
+- [EXP026-Ramesh16T-glitch-balance](../../experiments/EXP026-Ramesh16T-glitch-balance/README.md)：真实Fin配比、原版图RC、实际器件尺寸及两级毛刺传播。
 
 - [EXP009-Ramesh16T-DRC0](../../experiments/EXP009-Ramesh16T-DRC0/README.md): 详细流程、实际图件及数据见该报告。
 - [EXP020-Ramesh16T-M1M2](../../experiments/EXP020-Ramesh16T-M1M2/README.md): 详细流程、实际图件及数据见该报告。
 
 ## 7. 当前判断与下一步
 
-当前优先候选。V4继续比较单行/双行和驱动、实际轨道相位pin access、邻接、Liberty；此后在压缩树上用完整互连RC验证，不以单Cell结果代替整树PPA。
+当前优先候选 V4a：能量下降、TT/1fF 阈值毛刺清零，但输出 slew 增大，轻载与级联仍需评估。后续比较单/双行、实际轨道相位 pin access、邻接、Liberty，且在压缩树上用完整互连 RC 验证。
 
 ## 毛刺定位补充实验（2026-12-30）
 
 原 V3 56 种跳变精确复现：S 有 3 处静态阈值毛刺（14.76/21.96/19.01ps），另有 CO 动态重越 1 处（3.68ps）。24 个单输入跳变未发现静态阈值毛刺。CI 直达与 A/B 经 XOR/XNOR 的路径时序差、多输入竞争共同作用；去掉 FA RC 仍有毛刺。CI 激励后移 15ps，在 TT/1fF 时静态/动态阈值毛刺均为 0（112/112 稳态通过），但 TT/0.5fF 仍有 3+1 处。只作路径平衡诊断，不是 V4 实物版图或 PPA 结论。
 
 [查看实际仿真波形与实验数据](../../experiments/EXP020-Ramesh16T-M1M2/glitch/README.md)。V4 增加晶体管尺寸/内部路径平衡及实际级联毛刺传播验证。
+
+## V4 尺寸平衡与实际级联（EXP026）
+
+| 版本 | 名义面积 µm² | TT1fF 能量 fJ | 最坏延时 ps | 最坏输出 slew ps | 静态/动态阈值毛刺 |
+|---|---:|---:|---:|---:|---:|
+| V3（同轮重提取）| .209952 | .963248 | 57.151 | 56.31 | 3/1 |
+| **V4a F12111** | .209952 | **.848131** | 58.563 | 79.43 | 0/0 |
+| V4b F11111 | .209952 | .832026 | 63.681 | 85.00 | 0/0 |
+
+53种代理尺寸配比、5个真实9-site GDS；M1/M2及via几何完全相同，只改ACTIVE/SDT，实际 Tap DRC0、体端LVS通过。V4a TT1fF 能量−11.95%，延时+2.47%，输出slew+41%；轻载仍有毛刺。两级目标48转换，实际Cell PEX+理想级间线：V4a能量−15.5%/−17.3%（1/.5fF），延时+9.2%/+8.2%，S1毛刺减但未清零。历史 V1–V3/FA24 对比表的“毛刺”计数是静态阈值毛刺，V3另有1处动态重越（EXP020补充）。
+
+[完整实验及实际版图、原始数据、PVT和级联波形](../../experiments/EXP026-Ramesh16T-glitch-balance/README.md)
+
+![真实后仿比较](../../experiments/EXP026-Ramesh16T-glitch-balance/figures/single-cell-comparison.svg)

@@ -6,12 +6,12 @@
 
 ## 1. 论文/技术路线导航（8篇）
 
-5篇FA电路已经开展真实GDS/RC实验（12T严格摆幅失败），1篇多行布局方法开展独立验证，2篇等待原图。共有13个公开FA相关实验报告；未审核的历史和失败记录不发布。 14T是12T派生，不另计论文。
+5篇FA电路已经开展真实GDS/RC实验（12T严格摆幅失败），1篇多行布局方法开展独立验证，2篇等待原图。共有14个公开FA相关实验报告；未审核的历史和失败记录不发布。 14T是12T派生，不另计论文。
 
 | 论文/技术路线（点击进入独立页面） | 实验数量及版本范围 | 最新状态 |
 |---|---|---|
 | [2023 Electronics｜16T PTL 全加器](fa-papers/fa-ptl16.md) | 4个公开（V4–V6） | V6仅M1/M2，10-site带tap DRC0与RC通过 |
-| [2026 Ramesh｜7nm 16T 全加器](fa-papers/fa-ramesh16.md) | 2个公开（V1–V3） | V3仅M1/M2，9-site带tap DRC0与RC通过，首选 |
+| [2026 Ramesh｜7nm 16T 全加器](fa-papers/fa-ramesh16.md) | 3个公开（V1–V4） | V4a/V4b 9-site 带tap DRC0、实际RC；1fF阈值毛刺清零，轻载仍有 |
 | [2025 iCAST｜26T 连续扩散全加器](fa-papers/fa-icast26.md) | 2个公开（V1a/b、V2a/b、V3） | V3低层金属9T 30-site DRC0，面积+66.7% |
 | [2025 FTGHFA｜21T 全加器与交替极性](fa-papers/fa-ftghfa21.md) | 1个公开（V1） | V1真实GDS/RC，有DRC；V2/V3未验收、未公开 |
 | [2025 ISEDA｜多行标准单元布局方法](fa-papers/lay-iseda25.md) | 2个公开（V1–V4） | V4低层金属16-site DRC0，CO pin access待解决 |
@@ -65,3 +65,5 @@
 | ISEDA多行10-site | .23328 | 1.08910 | 65.65 | 局部修正，仍有DRC |
 | DIMC12T 7.5T（独立cell面积；Tap fixture后仿） | .20412 | .88983 | 153.90 | 59/112严格摆幅失败，非等价FA |
 | DIMC12T派生14T（独立cell面积；Tap fixture后仿） | .24786 | 1.00169 | 138.28 | 112/112严格摆幅通过，混合SN/CO极性；非等价FA |
+
+**最新尺寸平衡实验：** [Ramesh16T V4a/V4b](../experiments/EXP026-Ramesh16T-glitch-balance/README.md) 53种尺寸代理配比、5种真实GDS，V4a 0.848131fJ/58.563ps，名义面积0.209952µm²，TT/1fF 静态/动态毛刺3+1→0+0，0.5fF仍3+1；Slew 79.43ps。实际两级Cell提取RC（理想级间线）能量−15.5%/−17.3%。

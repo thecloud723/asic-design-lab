@@ -1,0 +1,89 @@
+[
+  {
+    "candidate": "D5",
+    "changed_geometry_layers": [
+      [
+        11,
+        0
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    "metal_via_exact": true,
+    "width_nm": 486,
+    "height_nm": 432
+  },
+  {
+    "candidate": "F11111",
+    "changed_geometry_layers": [
+      [
+        11,
+        0
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    "metal_via_exact": true,
+    "width_nm": 486,
+    "height_nm": 432
+  },
+  {
+    "candidate": "F12111",
+    "changed_geometry_layers": [
+      [
+        11,
+        0
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    "metal_via_exact": true,
+    "width_nm": 486,
+    "height_nm": 432
+  },
+  {
+    "candidate": "F21111",
+    "changed_geometry_layers": [
+      [
+        11,
+        0
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    "metal_via_exact": true,
+    "width_nm": 486,
+    "height_nm": 432
+  },
+  {
+    "candidate": "F22111",
+    "changed_geometry_layers": [
+      [
+        11,
+        0
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    "metal_via_exact": true,
+    "width_nm": 486,
+    "height_nm": 432
+  },
+  {
+    "candidate": "base",
+    "changed_geometry_layers": [],
+    "metal_via_exact": true,
+    "width_nm": 486,
+    "height_nm": 432
+  }
+]

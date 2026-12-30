@@ -163,3 +163,5 @@ V3 相对原库基线，使用已测数值计算的差异（正值表示增加�
 [详细根因、波形、偏斜扫描、PVT/负载及可重放脚本](glitch/README.md)
 
 ![真实后仿波形](glitch/waveforms.svg)
+
+**下一版本已完成：** [EXP026 V4 尺寸平衡](../EXP026-Ramesh16T-glitch-balance/README.md)。保持9-site、双6T及M1/M2几何不变，5个实际GDS通过Tap DRC0/LVS/PEX；V4a减能量、降低毛刺，轻载仍需优化。
