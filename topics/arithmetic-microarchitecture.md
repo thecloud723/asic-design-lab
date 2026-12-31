@@ -13,3 +13,5 @@
 - V3（完成）：三个版图 CTS/布线/RC/SDF 延时模型仿真及 VCD 功耗。SDF 后原版/V1/V2 组合输出分别45,492/63,408/57,392位跳变。显式版 xp 瞬间 zero-hot，已定位 bit4 60.88ps 低脉冲。后续探索编码无竞争或保持选择有效的实现，并验证功耗时序。
 
 [返回总台账](../README.md)
+
+- [EXP027 V3–V17 译码寻优](../experiments/EXP027-MUX-AO222/decoder-optimization/README.md)：15个新版本、TT/FF/SS验证，V17 预译码重定时。
