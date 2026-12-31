@@ -7,6 +7,8 @@
 
 **2026-12-31 边界修正：** 原 RTL 缺 MUX2 后 FF，完整 PPA 不代表用户要求的结构。请优先读取 [EXP027B 修正寄存器边界，五版完整后仿实测](corrected-pipeline/README.md)。旧结果作为不同架构对照保留。
 
+**最新 EXP027C：** [coef_vld 两级 ICG，五版完整后仿及功耗比较](clock-gated/README.md)，系数 FF 已门控；优先用于低翻转系数场景。
+
 ## 1. 问题与结论
 
 原电路：4 路 8bit MUX2 → MUX4；新电路：3 路 8bit MUX2 + x 译码为 one-hot/zero-hot → AO222。两路同输入、相同输入和输出寄存器，暂不接加法树；系数低翻转、x 高频变化。原先的零值选择仍可通过 xp=000 实现。保留原会话 ZIP 的四个 RTL/TB 文件。
