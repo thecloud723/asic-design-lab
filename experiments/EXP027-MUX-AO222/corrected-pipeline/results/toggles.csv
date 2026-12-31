@@ -1,0 +1,17 @@
+version,paired_with,mode,pre_output_bit_toggle,registered_output_bit_toggle,coeff_ff_qn_bit_toggle,xp_bit_toggle
+pipe_mux4,pipe_ao_free,zero,45366,45362,508,
+pipe_ao_free,pipe_ao_free,zero,45366,45362,442,
+pipe_mux4,pipe_ao_free,sdf,67538,45362,508,
+pipe_ao_free,pipe_ao_free,sdf,48934,45362,442,
+pipe_mux4,pipe_ao_explicit,zero,45366,45362,508,
+pipe_ao_explicit,pipe_ao_explicit,zero,45366,45362,442,20364
+pipe_mux4,pipe_ao_explicit,sdf,67538,45362,508,
+pipe_ao_explicit,pipe_ao_explicit,sdf,57286,45362,442,20363
+pipe_mux4,pipe_ao_nor,zero,45366,45362,508,
+pipe_ao_nor,pipe_ao_nor,zero,45366,45362,442,20364
+pipe_mux4,pipe_ao_nor,sdf,67538,45362,508,
+pipe_ao_nor,pipe_ao_nor,sdf,50458,45362,442,20364
+pipe_mux4,pipe_ao_xor,zero,45366,45362,508,
+pipe_ao_xor,pipe_ao_xor,zero,45366,45362,442,20364
+pipe_mux4,pipe_ao_xor,sdf,67538,45362,508,
+pipe_ao_xor,pipe_ao_xor,sdf,45426,45362,442,20364
