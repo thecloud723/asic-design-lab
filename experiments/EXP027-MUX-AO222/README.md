@@ -9,6 +9,8 @@
 
 **最新 EXP027C：** [coef_vld 两级 ICG，五版完整后仿及功耗比较](clock-gated/README.md)，系数 FF 已门控；优先用于低翻转系数场景。
 
+**2027-01-01 EXP027D（最新实际 DUT 口径）：** [两层结构及五版 DUT 单独功耗](dut-scope/README.md)。外层 x/y FF 与共同 CTS 单列，MUX4 16.948µW，自由 OAI222 13.266µW（−21.73%）。
+
 ## 1. 问题与结论
 
 原电路：4 路 8bit MUX2 → MUX4；新电路：3 路 8bit MUX2 + x 译码为 one-hot/zero-hot → AO222。两路同输入、相同输入和输出寄存器，暂不接加法树；系数低翻转、x 高频变化。原先的零值选择仍可通过 xp=000 实现。保留原会话 ZIP 的四个 RTL/TB 文件。

@@ -67,3 +67,8 @@ RTL 初始每版两颗 ICGx4（SE=0），库中 statetable 为低电平 latch：
 - [五版真实物理文件及全部工具功耗、逐cell CSV、SDF仿真、ICG STA、原始 first520 VCD](results/physical-and-evidence.tar.gz)（ODB、DEF、SPEF、SDF、routed.v、mapped.v）
 - [MUX4 RTL](src/gated_mux4.v)，[AO RTL](src/gated_ao_explicit.v)，[testbench](src/tb_icg.sv)，[ICG functional model](src/icg_model.v)。
 - 复现：从 EXP027 根目录运行 bash clock-gated/scripts/reproduce.sh。各步骤已实际运行，整合脚本未在空环境重新跑一遍。功耗为 OpenSTA VCD/Liberty/SPEF 静态估算，不是商业签核或晶体管瞬态积分。
+
+
+## 2027-01-01 更新：DUT 功耗边界
+
+[EXP027D 两层 RTL](../dut-scope/README.md) 已重新综合、APR 和 SDF 后仿。顶层仅保留 x 对齐与 y FF 作为测试边界，实际 DUT 功耗独立统计，公共 CTS 单列。请以新报告作为单乘积 DUT 的对比口径。

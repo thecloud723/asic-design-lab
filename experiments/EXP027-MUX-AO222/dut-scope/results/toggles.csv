@@ -1,0 +1,17 @@
+version,paired_with,mode,pre_output_bit_toggle,registered_output_bit_toggle,coeff_ff2_qn_toggle,gated_metrics_checked,gated_rising_edges,root_rising_edges
+gated_mux4,gated_ao_free,zero,45364,45360,488,85,32,16387
+gated_ao_free,gated_ao_free,zero,45364,45360,422,77,32,16387
+gated_mux4,gated_ao_free,sdf,67470,45360,488,85,32,16387
+gated_ao_free,gated_ao_free,sdf,48586,45360,422,77,32,16387
+gated_mux4,gated_ao_explicit,zero,45364,45360,488,85,32,16387
+gated_ao_explicit,gated_ao_explicit,zero,45364,45360,422,77,32,16387
+gated_mux4,gated_ao_explicit,sdf,67470,45360,488,85,32,16387
+gated_ao_explicit,gated_ao_explicit,sdf,57272,45360,422,77,32,16387
+gated_mux4,gated_ao_nor,zero,45364,45360,488,85,32,16387
+gated_ao_nor,gated_ao_nor,zero,45364,45360,422,77,32,16387
+gated_mux4,gated_ao_nor,sdf,67470,45360,488,85,32,16387
+gated_ao_nor,gated_ao_nor,sdf,52314,45360,422,77,32,16387
+gated_mux4,gated_ao_xor,zero,45364,45360,488,85,32,16387
+gated_ao_xor,gated_ao_xor,zero,45364,45360,422,77,32,16387
+gated_mux4,gated_ao_xor,sdf,67470,45360,488,85,32,16387
+gated_ao_xor,gated_ao_xor,sdf,45484,45360,422,77,32,16387
