@@ -102,3 +102,7 @@ bash run.sh
 ## 2026-12-31 更新：译码毛刺优化 V3–V17
 
 [15 个真实物理版本的完整对比](decoder-optimization/README.md)：V17 将译码移到现有输入寄存器前，无额外流水级，组合功耗 15.09µW、额外 AO bit toggle 80、TT WNS +183.58ps、SS WNS +10.58ps，SS 修正采样后全长对拍 PASS。
+
+## 2027-01-02 更新：复核输入相邻转移的影响
+
+[EXP027D 随机输入转移覆盖补充实验](dut-scope/transition-replay/README.md)：原 trace 仅 8/16 转移，新 trace 正负两组均 16/16；保持原布局布线与系数时钟，SDF 后仿 MUX4 17.254、自由映射 OAI222 12.821 µW（DUT-only −25.69%），16,384 拍零错误。

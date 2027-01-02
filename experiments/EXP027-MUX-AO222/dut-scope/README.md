@@ -65,3 +65,7 @@ ASAP7 RVT TT，0.7 V / 25°C，500 ps 周期，同一激励/固定 pin 位置/�
 - 每版 RTL/映射 2048 穷举 + 2048 含间歇更新测试，布线后 zero/SDF 同样通过，长波形 16,384 拍零错误。真实 gated FF（含 sel）及 ICG 输出均为 32 个上升沿；x / y 每拍。独立 STA 检查 ICG enable setup/hold；SDF INTERCONNECT 按真实逐接收端延时转译，Icarus specify typ，延迟覆盖见报告。仅 TT 未覆盖 FF/SS。
 - [DUT 与边界分组](results/scope-summary.csv) · [细分组](results/scope-groups.csv) · [逐实例功耗及 pins/归属](results/scope-instances.csv) · [真实时钟脉冲](results/clock-pulses.csv) · [输出翻转统计](results/toggles.csv) · [物理原始产物/报告/实际 VCD 片段](results/physical-and-evidence.tar.gz)。
 - [两层 RTL](src/) · [复现脚本](scripts/reproduce.sh)，完整执行步骤本轮已分别执行；整合入口脚本未独立从空目录重跑。使用根实验环境 bootstrap；在目标目录运行 `bash dut-scope/scripts/reproduce.sh`。所有版本仍使用固定同组 stimulus 和 timing；不将这一局部结果直接线性外推到实际系统。
+
+## 2027-01-02 补充：输入转移覆盖
+
+原 POWER 激励 LFSR 每拍移位一次，x 的相邻样本存在重叠 bit，仅覆盖 8/16 有向转移；原始数值只对该 trace 成立。新增两次移位的全转移 trace（正负两组均 16/16），复用原物理产物、SDF/SPEF 重跑 MUX4 和自由映射 OAI222，16,384 拍均无错。新 DUT 功耗 17.254 vs 12.821 µW，降低 25.69%。见[补充报告与可复现实验](transition-replay/README.md)。

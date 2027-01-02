@@ -1,0 +1,9 @@
+trace,mode,version,pre_output_bit_toggles,registered_output_bit_toggles,gated_clocks_checked,rising_edges
+original,zero,gated_mux4,45364,45360,85,32
+original,zero,gated_ao_free,45364,45360,77,32
+original,sdf,gated_mux4,67470,45360,85,32
+original,sdf,gated_ao_free,48586,45360,77,32
+full,zero,gated_mux4,44836,44832,85,32
+full,zero,gated_ao_free,44836,44832,77,32
+full,sdf,gated_mux4,64408,44832,85,32
+full,sdf,gated_ao_free,46470,44832,77,32
